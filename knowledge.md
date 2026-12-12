@@ -507,7 +507,7 @@ to answer in Korean, so the first Korean name is the one to use.
 
 A Dance of Fire and Ice (ADOFAI): 얼불춤
 Quartz: 쿼츠
-which one to use: difference / better / vs / compare / 차이 / 뭐가 좋
+which one to use: difference / together / both / better / vs / compare / 차이 / 뭐가 좋
 Topaz: 토파즈 / 비스무트 / bismuth
 Sapphire: 사파이어
 CamDisplay: 캠디스플레이 / 손캠 / handcam / hand cam
@@ -517,7 +517,7 @@ MelonLoader: 멜론로더 / 멜로더 / melon
 UnityModManager UMM: 유니티 모드 매니저 / 유모매 / unity mod manager
 modlist.org app: modlist / 모드리스트
 Mod: 모드
-Install: 설치 / 깔아 / 까는 / setup / set up
+Install: 설치 / 깔아 / 까는 / setup / set up / where do i put / where to put / 어디에 넣
 Uninstall: 모드 삭제 / 모드 제거 / 쿼츠 삭제 / 쿼츠 제거 / 지우
 Download: 다운로드 / 다운 / 받아
 Windows: 윈도우 / 윈도 / win10 / win11
@@ -525,8 +525,8 @@ macOS Mac: 맥 / 맥북 / macbook / osx / mac
 Linux: 리눅스 / ubuntu / 우분투 / fedora / steamos
 Steam Deck: 스팀덱 / steamdeck
 Steam launch options: 실행 옵션 / 시작 옵션 / 실행옵션 / launch arguments / launch option
-does not show up or load, nothing: 안 떠 / 안떠 / 안 뜨 / 안 나와 / 안 나오 / 안 보여 / 안 돼 / 안돼 / 안 되 / 안 열 / 안 켜 / not working / doesn't work / not showing / won't open / isn't showing / nothing happens / won't load / doesn't load / 적용이 안
-crashes: 튕겨 / 튕김 / 튕기 / 크래시 / 충돌 / crash / crashing
+does not show up or load, nothing: 안 떠 / 안떠 / 안 뜨 / 안 나와 / 안 나오 / 안 보여 / 안 돼 / 안돼 / 안 되 / 안 열 / 안 켜 / not working / doesn't work / not showing / doesn't show / didn't show / not appearing / doesn't appear / see quartz / not loading / didn't load / won't open / isn't showing / nothing happens / won't load / doesn't load / 적용이 안
+crashes: 튕겨 / 튕김 / 튕기 / 크래시 / 충돌 / crash / crashing / game won't start / game doesn't start / won't launch / 게임이 안 켜
 Log: 로그 / logs / logfile / player.log / latest.log
 find game folder path: 게임 폴더 / 얼불춤 폴더 / 설치 폴더 / 게임 경로 / 설치 경로 / game directory / game path / root folder / adofai folder / where is adofai installed / install location / install path
 path folder open: 경로 / 숨김 폴더 / appdata

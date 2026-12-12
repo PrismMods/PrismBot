@@ -24,9 +24,10 @@ const K1 = 1.2;
 const B = 0.5;
 
 const STOPWORDS = new Set((
-    "a an and any are as at be but by can cant could did do does dont for from get got has have how i if im in is it " +
-    "its just like me my no not of on or please so that the their them then there they this to up use using want was " +
-    "what when where which who why will with would you your").split(" "));
+    "a an and any are arent as at be but by can cannot cant could couldnt did didnt do does doesnt dont for from " +
+    "get got has have how i if im in is isnt it its just like me my no not of on or please so that the their them " +
+    "then there they this to up use using want was wasnt what when where which who why will with wont would you " +
+    "your").split(" "));
 
 const HANGUL = /[가-힣]/;
 

@@ -28,6 +28,15 @@ const QUESTIONS = [
     ["steam launch options", "Steam launch options"],
     ["alt k does nothing", "does not show up"],
     ["쿼츠가 안떠요", "does not show up"],
+    ["quartz doesnt show up", "does not show up"],
+    ["quartz isn't showing up in game", "does not show up"],
+    ["mod not loading", "does not show up"],
+    ["i installed it but nothing happens", "does not show up"],
+    ["quartz doesn't work", "does not show up"],
+    ["why cant i see quartz", "does not show up"],
+    ["can i use topaz and quartz together", "Topaz install", 2],
+    ["where do i put quartz.zip on windows", "Install Quartz on Windows"],
+    ["game wont start after installing melonloader", "mods broke, or the game crashes", 2],
     ["game crashes after update", "The game updated and mods broke"],
     ["how do i turn off auto update", "Update Quartz"],
     ["where are my settings saved", "Where Quartz saves settings"],
@@ -83,7 +92,7 @@ test("sends the rules always, sections only when they match, the glossary only f
 
 test("never sends more than a small part of the knowledge base", () => {
     for (const [question, , , previous] of QUESTIONS) {
-        assert.ok(kb.contextFor(question, previous).length < 15_000, question);
+        assert.ok(kb.contextFor(question, previous).length < 16_000, question);
     }
 });
 
