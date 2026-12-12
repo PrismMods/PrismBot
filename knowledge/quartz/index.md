@@ -9,7 +9,7 @@ The menu key (default Alt+K) opens the Reorganize hub, where you drag overlays i
 
 The **Home** tab is where the menu opens. It shows how many features are on and how many addons you have, and each of those is also the way in, so clicking one opens the page it counts. When a Quartz update is available it says so in a banner across the top, with a button straight to **Settings**. The **Credits** tab lists the team, the mods Quartz has ported or drawn from, the testers, and the people who have supported it.
 
-- **Install** — get Quartz running with MelonLoader or UnityModManager.
+- **Install** — get Quartz running on Windows, macOS and Linux.
 - **Troubleshooting** — fix the most common setup problems.
 - **Features tab** — switch built-in features on and off in-game.
 - **Features** — what Quartz can do, one page per feature.
@@ -20,12 +20,14 @@ One Quartz build runs on both the current **A Dance of Fire and Ice** 3.x releas
 
 ## Choosing a loader
 
-Every release ships full Quartz and a focused standalone Key Viewer for both loaders:
+New to mods? Use NeoUMM on Windows or Celestine Client on macOS and Linux. They set up a loader and install Quartz for you.
+
+To install by hand, pick a package. Every release ships full Quartz and a focused standalone Key Viewer for both loaders:
 
 | Package | Loader | When to pick it |
 |---------|--------|-----------------|
-| `Quartz.zip` | [MelonLoader](https://melonwiki.xyz/) | **Recommended** for most players. |
-| `QuartzUmm.zip` | [UnityModManager](https://www.nexusmods.com/site/mods/21) | Only if your ADOFAI setup already runs UMM. |
+| `Quartz.zip` | [MelonLoader](https://melonwiki.xyz/) | If your ADOFAI setup runs MelonLoader. |
+| `QuartzUmm.zip` | [UnityModManager](https://www.nexusmods.com/site/mods/21) or [NeoUMM](https://neoumm.modlist.org) | If your ADOFAI setup runs UMM or NeoUMM. |
 | `QuartzKeyViewer.zip` | MelonLoader | When you want the Key Viewer without the rest of Quartz. |
 | `QuartzKeyViewerUmm.zip` | UnityModManager | The same focused Key Viewer for an existing UMM setup. |
 
