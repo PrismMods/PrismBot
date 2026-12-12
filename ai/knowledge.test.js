@@ -15,6 +15,12 @@ const kb = loadKnowledge(path.join(root, "knowledge.md"), path.join(root, "knowl
 const QUESTIONS = [
     ["how do i install quartz on windows", "Install Quartz on Windows"],
     ["how to install on mac", "Install Quartz on macOS"],
+    ["쿼츠 뭘로 설치함?", "How to install Quartz, and which app"],
+    ["what should i use to install quartz", "How to install Quartz, and which app"],
+    ["how do i use neoumm", "NeoUMM", 2],
+    ["install quartz with melonloader on windows", "Install Quartz.zip by hand on a Windows PC", 2],
+    ["how do i install quartz", "How to install Quartz, and which app"],
+    ["쿼츠 설치법", "How to install Quartz, and which app"],
     ["install quartz linux", "Install Quartz on Linux"],
     ["can i use it on steam deck", "Install Quartz on Linux"],
     ["install umm version", "Install Quartz with UnityModManager"],
@@ -23,8 +29,8 @@ const QUESTIONS = [
     ["and on linux?", "Install Quartz on Linux", 2, "how do i install quartz on mac"],
     ["맥은요?", "Install Quartz on macOS", 2, "쿼츠 설치 어떻게 해요"],
     ["app cant be opened apple cannot verify", "Install Quartz on macOS"],
-    ["modlist app doesnt have install mod from file button", "modlist.org app and NeoUMM"],
-    ["does quartz support neoumm", "modlist.org app and NeoUMM"],
+    ["modlist app doesnt have install mod from file button", "modlist.org app, replaced by NeoUMM"],
+    ["does quartz support neoumm", "modlist.org app, replaced by NeoUMM", 3],
     ["steam launch options", "Steam launch options"],
     ["alt k does nothing", "does not show up"],
     ["쿼츠가 안떠요", "does not show up"],
@@ -35,7 +41,7 @@ const QUESTIONS = [
     ["quartz doesn't work", "does not show up"],
     ["why cant i see quartz", "does not show up"],
     ["can i use topaz and quartz together", "Topaz install", 2],
-    ["where do i put quartz.zip on windows", "Install Quartz on Windows"],
+    ["where do i put quartz.zip on windows", "Install Quartz.zip by hand on a Windows PC"],
     ["game wont start after installing melonloader", "mods broke, or the game crashes", 2],
     ["game crashes after update", "The game updated and mods broke"],
     ["how do i turn off auto update", "Update Quartz"],
@@ -59,7 +65,7 @@ const QUESTIONS = [
     ["is there multiplayer", "Amethyst"],
     ["where is the game folder", "Find the game folder"],
     ["where is adofai installed", "Find the game folder"],
-    ["where do i put the mods and userdata folders", "Install Quartz on", 3],
+    ["where do i put the mods and userdata folders", "Install Quartz.zip by hand on a Windows PC", 3],
     ["what is the adofai game path on windows", "Find the game folder", 2],
     ["얼불춤 폴더 어디 있어요", "Find the game folder", 2],
     ["where do i find the log", "Where are the logs"],
@@ -94,6 +100,12 @@ test("never sends more than a small part of the knowledge base", () => {
     for (const [question, , , previous] of QUESTIONS) {
         assert.ok(kb.contextFor(question, previous).length < 16_000, question);
     }
+});
+
+test("asked what to install with, it is told NeoUMM and not the modlist.org app", () => {
+    const context = kb.contextFor("쿼츠 뭘로 설치함?");
+    assert.match(context, /Windows: \*\*NeoUMM\*\* is the easiest/);
+    assert.match(context, /Never recommend the modlist\.org app/);
 });
 
 test("a missing knowledge base gives no context instead of failing", () => {
