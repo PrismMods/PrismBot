@@ -1,5 +1,7 @@
 const { MessageFlags } = require("discord.js");
 
+const FOLLOW_UP_MS = 30 * 60_000;
+
 // AI chat: responds when the bot is @-mentioned or someone replies to one of
 // its messages. Assembles per-user memory (short-term turns + long-term
 // summary from Postgres) around each request and periodically re-summarizes.
@@ -77,15 +79,16 @@ class ChatHandler {
         const summary = await this.db.getSummary(userId);
         const history = await this.db.recentMessages(userId, this.cfg.shortTermLimit);
 
-        // Payload order: system prompt -> knowledge base -> current speaker ->
+        // Payload order: system prompt -> matching knowledge -> current speaker ->
         // long-term memory -> short-term history -> new turn.
         const msgs = [{ role: "system", content: this.cfg.systemPrompt }];
 
-        if (this.cfg.knowledge.trim() !== "") {
+        const knowledge = this.cfg.knowledge.contextFor(text, previousQuestion(history));
+        if (knowledge !== "") {
             msgs.push({
                 role: "system",
-                content: "Knowledge base. Use this to answer questions accurately. If the answer is here, use it; " +
-                    "if a question is not covered, say you are not sure rather than guessing.\n\n" + this.cfg.knowledge,
+                content: "Knowledge base: the rules, and the sections that match this question. If the answer is here, use it; " +
+                    "if it is not, say you are not sure rather than guessing.\n\n" + knowledge,
             });
         }
 
@@ -160,6 +163,13 @@ class ChatHandler {
         const timer = setInterval(() => channel.sendTyping().catch(() => {}), 7_000);
         return () => clearInterval(timer);
     }
+}
+
+// The user's last question if it is recent enough for this one to follow up on
+// it ("and on mac?"), else "".
+function previousQuestion(history) {
+    const last = history.filter(h => h.role === "user").at(-1);
+    return last && Date.now() - new Date(last.created_at).getTime() < FOLLOW_UP_MS ? last.content : "";
 }
 
 // displayNameOf picks the best human name: guild nickname > global name > username.

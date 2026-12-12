@@ -1,6 +1,6 @@
 require("dotenv").config();
-const fs = require("fs");
 const path = require("path");
+const { loadKnowledge } = require("./knowledge");
 
 // The safety block is required: it keeps the bot inside Discord's Terms of
 // Service and Community Guidelines and away from any minor-related content.
@@ -29,25 +29,18 @@ function intEnv(key, def) {
 }
 
 function load() {
-    const cfg = {
+    return {
         openRouterKey: process.env.OPENROUTER_API_KEY,
         openRouterModel: process.env.OPENROUTER_MODEL || "google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free",
         databaseUrl: process.env.DATABASE_URL,
         systemPrompt: process.env.SYSTEM_PROMPT || defaultSystemPrompt,
         shortTermLimit: intEnv("SHORT_TERM_LIMIT", 10),
         summaryEvery: intEnv("SUMMARY_EVERY", 20),
-        knowledge: "",
+        // FAQ the bot answers from: knowledge.md plus the synced docs in knowledge/.
+        knowledge: loadKnowledge(
+            process.env.KNOWLEDGE_FILE || path.join(__dirname, "..", "knowledge.md"),
+            path.join(__dirname, "..", "knowledge")),
     };
-
-    // Optional knowledge base (FAQ the bot reads to answer questions).
-    const knowledgePath = process.env.KNOWLEDGE_FILE || path.join(__dirname, "..", "knowledge.md");
-    try {
-        cfg.knowledge = fs.readFileSync(knowledgePath, "utf8").trim();
-    } catch {
-        // knowledge base is optional
-    }
-
-    return cfg;
 }
 
 module.exports = { load };
