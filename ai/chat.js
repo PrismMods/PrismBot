@@ -88,7 +88,8 @@ class ChatHandler {
             msgs.push({
                 role: "system",
                 content: "Knowledge base: the rules, and the sections that match this question. If the answer is here, use it; " +
-                    "if it is not, say you are not sure rather than guessing.\n\n" + knowledge,
+                    "if it is not, say you are not sure rather than guessing. It is newer than your memory and your earlier " +
+                    "messages: where they disagree, the knowledge base is right.\n\n" + knowledge,
             });
         }
 
