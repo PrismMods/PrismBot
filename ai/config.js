@@ -30,7 +30,7 @@ function intEnv(key, def) {
 function load() {
     const cfg = {
         openRouterKey: process.env.OPENROUTER_API_KEY,
-        openRouterModel: process.env.OPENROUTER_MODEL || "nousresearch/hermes-3-llama-3.1-405b:free",
+        openRouterModel: process.env.OPENROUTER_MODEL || "google/gemma-4-31b-it:free,nvidia/nemotron-3-ultra-550b-a55b:free",
         databaseUrl: process.env.DATABASE_URL,
         systemPrompt: process.env.SYSTEM_PROMPT || defaultSystemPrompt,
         shortTermLimit: intEnv("SHORT_TERM_LIMIT", 10),
