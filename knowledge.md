@@ -504,7 +504,9 @@ the problem happen, close the game, and get the log before you start the game ag
 No `MelonLoader` folder or no `Latest.log` means MelonLoader is not installed or did not start. With NeoUMM there is none:
 use the NeoUMM log below.
 
-**NeoUMM or UnityModManager log:** `UnityModManager/Log.txt` inside the game's `Managed` folder. From the game folder:
+**NeoUMM log:** open the game folder, then the `UnityModManager` folder. The file is `Log.txt` (Windows may show just `Log`).
+
+**UnityModManager log (the old UMM, not NeoUMM):** `UnityModManager/Log.txt` inside the game's `Managed` folder. From the game folder:
 - Windows: `A Dance of Fire and Ice_Data` > `Managed` > `UnityModManager` > `Log`
 - macOS: right-click `ADanceOfFireAndIce` > **Show Package Contents**, then `Contents` > `Resources` > `Data` > `Managed` >
   `UnityModManager` > `Log.txt`

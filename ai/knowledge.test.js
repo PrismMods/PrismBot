@@ -102,6 +102,10 @@ test("never sends more than a small part of the knowledge base", () => {
     }
 });
 
+test("the NeoUMM log is in the game folder, not in Managed", () => {
+    assert.match(kb.contextFor("where is the neoumm log"), /NeoUMM log:\*\* open the game folder, then the `UnityModManager` folder/);
+});
+
 test("asked what to install with, it is told NeoUMM and not the modlist.org app", () => {
     const context = kb.contextFor("쿼츠 뭘로 설치함?");
     assert.match(context, /Windows: \*\*NeoUMM\*\* is the easiest/);
