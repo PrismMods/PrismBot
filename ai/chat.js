@@ -1,6 +1,7 @@
 const { MessageFlags } = require("discord.js");
 
 const FOLLOW_UP_MS = 30 * 60_000;
+const NEOUMM_URL = "https://github.com/modlist-org/NeoUMM/releases/latest";
 
 // AI chat: responds when the bot is @-mentioned or someone replies to one of
 // its messages. Assembles per-user memory (short-term turns + long-term
@@ -119,6 +120,12 @@ class ChatHandler {
             name: sanitizeName(displayName),
         });
 
+        // Old answers in its memory still name the app NeoUMM replaced, and it
+        // copies them. Only what the user wrote keeps the old name.
+        for (const m of msgs) {
+            if (m.role !== "user") m.content = renameOldInstaller(m.content);
+        }
+
         const reply = (await this.ai.chat(msgs)).trim();
 
         // Persist both sides of the exchange.
@@ -166,6 +173,14 @@ class ChatHandler {
     }
 }
 
+// "modlist.org app (NeoUMM)" and "MelonLoader + modlist.org app" -> "NeoUMM", and links to that site -> NeoUMM's
+// download page. GitHub's "modlist-org" links stay: NeoUMM is downloaded there.
+function renameOldInstaller(text) {
+    return text
+        .replace(/(?:https?:\/\/(?:[\w-]+\.)*|(?:[\w-]+\.)+)modlist\.org(?:\/[^\s)>\]*]*)?/gi, NEOUMM_URL)
+        .replace(/(?:(?:MelonLoader|멜론로더)\s*\+\s*)?(?:modlist(?!-org)(?:\.org)?|모드리스트)(?:\s*(?:app|앱))?(?:\s*\(NeoUMM\))?/gi, "NeoUMM");
+}
+
 // The user's last question if it is recent enough for this one to follow up on
 // it ("and on mac?"), else "".
 function previousQuestion(history) {
@@ -201,4 +216,4 @@ function splitMessage(s, limit) {
     return chunks;
 }
 
-module.exports = { ChatHandler };
+module.exports = { ChatHandler, renameOldInstaller };

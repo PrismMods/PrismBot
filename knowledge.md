@@ -24,8 +24,9 @@ and make it complete on its own. Feature pages do not belong here: they come fro
   should see when it worked. Never just say "extract it to the game folder", "check the log" or "go to this path": say
   how to open that folder or file on their system. Explain a word like mod loader, zip or log in a few words the first
   time. Give only the steps for their system, and only one way to do it.
-- Never recommend the modlist.org app: NeoUMM replaced it. If someone asks what to install Quartz with, answer NeoUMM on
-  Windows, and Celestine Client or NeoUMM on macOS and Linux.
+- If someone asks what to install Quartz with, answer NeoUMM on Windows, and Celestine Client or NeoUMM on macOS and
+  Linux. Call it just "NeoUMM", with no other name next to it. If they ask about an older installer app or an older
+  guide, only say to use NeoUMM now.
 - If someone's install does not work, ask for their system, their mod loader, and what they see. You only see text, not
   pictures or attached files, so ask them to copy the lines with "error" from the log into a message. For a whole log,
   send them to the Discord, where people can open it.
@@ -82,14 +83,13 @@ this menu too, not in UMM's own window.
 
 ## How to install Quartz, and which app or mod loader to use
 
-- Install on Windows: **NeoUMM** is the easiest. It sets the game up and installs Quartz for you. It replaced the
-  modlist.org app.
+- Install on Windows: **NeoUMM** is the easiest. It sets the game up and installs Quartz for you.
 - Install on macOS or Linux: **Celestine Client** is the easiest. NeoUMM can install it there too, but you set the Steam
   launch option yourself.
 - If you already use MelonLoader or UMM, you can stay on it and install Quartz by hand: `Quartz.zip` for MelonLoader,
   `QuartzUmm.zip` for UMM.
 
-Install only one of them. Do not install the modlist.org app: it only moves you to NeoUMM now.
+Install only one of them.
 
 ## Install Quartz on Windows (with NeoUMM)
 
@@ -211,18 +211,19 @@ Only for people who already use UMM. Everyone else: NeoUMM on Windows, Celestine
 Do not install MelonLoader and UMM side by side: remove one before installing the other. On macOS, Celestine Client has
 a **Migrate to MelonLoader** button that does it for you.
 
-## modlist.org app, replaced by NeoUMM
+## NeoUMM: what it is, and older guides
 
-Older guides say to use the modlist.org app and its "Install Mod From File" and "Copy Native Launch Options" buttons. That
-app is gone: since 2026-12-06 it only moves people to NeoUMM (https://neoumm.modlist.org), which replaces it. Use NeoUMM.
-
-NeoUMM is an app for Windows, macOS and Linux with its own mod loader. It installs mods from modlist.org, where Quartz,
-Topaz and Sapphire are listed, and picks the right file by itself. It runs UMM and MelonLoader mods, so MelonLoader and
+NeoUMM is an app for Windows, macOS and Linux with its own mod loader. Download:
+https://github.com/modlist-org/NeoUMM/releases/latest. Quartz, Topaz and Sapphire are in its **Explore** list, and it picks
+the right file by itself. It runs UMM and MelonLoader mods, so MelonLoader and
 UMMBridge are not needed with it. Ctrl+F10 in the game opens its window.
 
 With NeoUMM, do not unpack `Quartz.zip` into the game folder: it loads only mods that have their own folder, such as
 `Mods/Quartz/`, and skips loose files. Install Quartz from **Explore**, or pick `QuartzUmm.zip` with **Install from file** on
 the Mods screen.
+
+An older guide may use buttons named "Install Mod From File" and "Copy Native Launch Options". They no longer exist: use
+NeoUMM and its own steps instead.
 
 ## Install Quartz with NeoUMM on macOS or Linux
 
@@ -438,8 +439,8 @@ MelonLoader, `amm search <text>` finds a mod, `amm install --mod <mod>` installs
 
 ## NeoUMM, MelonLoader, UMM, UMMBridge and UMMCompat explained
 
-A mod loader starts the mods with the game. Use one, never two. NeoUMM is the newest: it replaces both the modlist.org app
-and the other loaders, and runs UMM and MelonLoader mods by itself. MelonLoader is the other choice for ADOFAI 3.x.
+A mod loader starts the mods with the game. Use one, never two. NeoUMM is the newest: it replaces
+the other loaders and runs UMM and MelonLoader mods by itself. MelonLoader is the other choice for ADOFAI 3.x.
 UnityModManager (UMM) is the older one. UMMBridge is a MelonLoader plugin that loads UMM mods, such as Topaz and Sapphire, from the
 `UMMMods` folder. It replaces the older UMMCompat: delete `Plugins/UMMCompat.dll` if you have it, because both together
 crash the game.
@@ -577,7 +578,7 @@ Amethyst: 자수정 / 애머시스트 / 아메시스트 / 멀티플레이 / mult
 Celestine Client: 셀레스틴 / celestine / umminstall / amm
 MelonLoader: 멜론로더 / 멜로더 / melon
 UnityModManager UMM: 유니티 모드 매니저 / 유모매 / unity mod manager
-modlist.org app NeoUMM: modlist / 모드리스트 / neo umm / 네오 / 네오유엠엠 / neo-umm
+NeoUMM: neo umm / 네오 / 네오유엠엠 / neo-umm / modlist / 모드리스트
 which app or mod loader to use to install: 뭘로 / 뭐로 / 무엇으로 / 뭐 써 / 뭐써 / 어떤 걸로 / what do i use to install / what should i use / best way to install / easiest way
 Mod: 모드
 Install: 설치 / 깔아 / 까는 / setup / set up / where do i put / where to put / 어디에 넣

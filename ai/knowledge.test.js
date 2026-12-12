@@ -3,7 +3,7 @@ const assert = require("node:assert");
 const path = require("path");
 
 const { loadKnowledge, splitSections } = require("./knowledge");
-const { ChatHandler } = require("./chat");
+const { ChatHandler, renameOldInstaller } = require("./chat");
 const { clean } = require("../scripts/sync-docs");
 
 const root = path.join(__dirname, "..");
@@ -29,8 +29,8 @@ const QUESTIONS = [
     ["and on linux?", "Install Quartz on Linux", 2, "how do i install quartz on mac"],
     ["맥은요?", "Install Quartz on macOS", 2, "쿼츠 설치 어떻게 해요"],
     ["app cant be opened apple cannot verify", "Install Quartz on macOS"],
-    ["modlist app doesnt have install mod from file button", "modlist.org app, replaced by NeoUMM"],
-    ["does quartz support neoumm", "modlist.org app, replaced by NeoUMM", 3],
+    ["modlist app doesnt have install mod from file button", "NeoUMM: what it is, and older guides"],
+    ["does quartz support neoumm", "NeoUMM: what it is, and older guides", 3],
     ["steam launch options", "Steam launch options"],
     ["alt k does nothing", "does not show up"],
     ["쿼츠가 안떠요", "does not show up"],
@@ -106,10 +106,29 @@ test("the NeoUMM log is in the game folder, not in Managed", () => {
     assert.match(kb.contextFor("where is the neoumm log"), /NeoUMM log:\*\* open the game folder, then the `UnityModManager` folder/);
 });
 
-test("asked what to install with, it is told NeoUMM and not the modlist.org app", () => {
-    const context = kb.contextFor("쿼츠 뭘로 설치함?");
-    assert.match(context, /Windows: \*\*NeoUMM\*\* is the easiest/);
-    assert.match(context, /Never recommend the modlist\.org app/);
+test("asked what to install with, it is told NeoUMM", () => {
+    assert.match(kb.contextFor("쿼츠 뭘로 설치함?"), /Windows: \*\*NeoUMM\*\* is the easiest/);
+});
+
+test("the app NeoUMM replaced never reaches the model, not even from its memory", async () => {
+    const old = "윈도우라면 **modlist.org 앱(NeoUMM)**이 제일 쉽습니다.";
+    let sent;
+    const db = {
+        upsertUser: async () => {}, addMessage: async () => {}, countMessages: async () => 1,
+        getSummary: async () => "- Installs mods with the modlist.org app",
+        recentMessages: async () => [{ role: "assistant", content: old, created_at: new Date() }],
+    };
+    const cfg = { knowledge: kb, systemPrompt: "You are PrismAI.", shortTermLimit: 10, summaryEvery: 0 };
+    const chat = new ChatHandler(cfg, { chat: async msgs => { sent = msgs; return "ok"; } }, db);
+    for (const question of ["쿼츠 뭘로 설치함?", "what do i install quartz with", "which loader should i choose", "네오umm 뭐임"]) {
+        await chat.generate({ author: { id: "1" }, channelId: "1" }, question, "tester");
+        const seen = sent.map(m => m.content).join("\n");
+        assert.doesNotMatch(seen, /modlist(?!-org\/)|모드리스트/i);
+        assert.match(seen, /윈도우라면 \*\*NeoUMM\*\*이 제일 쉽습니다/);
+    }
+    assert.equal(renameOldInstaller("멜론로더 + modlist.org 앱이 가장 간편합니다."), "NeoUMM이 가장 간편합니다.");
+    assert.equal(renameOldInstaller("[NeoUMM](https://neoumm.modlist.org)"), "[NeoUMM](https://github.com/modlist-org/NeoUMM/releases/latest)");
+    assert.equal(renameOldInstaller("see https://modlist.org/mods/quartz."), "see https://github.com/modlist-org/NeoUMM/releases/latest");
 });
 
 test("a missing knowledge base gives no context instead of failing", () => {
