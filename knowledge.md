@@ -138,7 +138,7 @@ Common mistakes:
 The easy way is Celestine Client. It installs MelonLoader, sets the Steam launch options and installs Quartz. It needs
 macOS 13 or later and the game in Steam's default library folder.
 
-1. Quit the game. Download `Installer-macos.zip` from https://github.com/sbrothers7/CelestineClient/releases/latest and
+1. Quit the game. Download `Installer-macos.zip` from https://github.com/PrismMods/CelestineClient/releases/latest and
    open the zip. You get an app named `adofai_mod_installer`.
 2. Open the app. macOS blocks it the first time, because it is not notarized by Apple. Press **Done** (not Move to
    Trash), open System Settings > **Privacy & Security**, scroll down, press **Open Anyway**, and confirm.
@@ -150,7 +150,7 @@ macOS 13 or later and the game in Steam's default library folder.
 
 The same in Terminal, with the `amm` command. Run one line at a time, and open a new Terminal window after the first:
 ```
-curl -fsSL https://raw.githubusercontent.com/sbrothers7/UMMInstall/v2/cli/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/PrismMods/CelestineClient/v2/cli/install.sh | bash
 amm install --ml
 amm install --mod quartz
 ```
@@ -177,7 +177,7 @@ This needs a 64-bit x86 PC and the Linux build of the game, not Proton.
 
 1. In Steam, right-click A Dance of Fire and Ice > **Properties** > **Compatibility**. If forcing a compatibility tool
    is on, turn it off and let Steam download the Linux build.
-2. Download `Installer-linux.tar.gz` from https://github.com/sbrothers7/CelestineClient/releases/latest, unpack it, and
+2. Download `Installer-linux.tar.gz` from https://github.com/PrismMods/CelestineClient/releases/latest, unpack it, and
    run `adofai-mod-installer/adofai_mod_installer`. It needs GTK 3, which most desktops have.
 3. Press **MelonLoader** (not UMM). It closes Steam for a moment to save the launch options, then opens it again.
 4. When it says the installation is complete, press **Browse Mods**, find Quartz, and press **Install**.
@@ -185,7 +185,7 @@ This needs a 64-bit x86 PC and the Linux build of the game, not Proton.
 
 The same in a terminal, with the `amm` command. Run one line at a time, and open a new terminal after the first:
 ```
-curl -fsSL https://raw.githubusercontent.com/sbrothers7/UMMInstall/v2/cli/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/PrismMods/CelestineClient/v2/cli/install.sh | bash
 amm install --ml
 amm install --mod quartz
 ```
@@ -429,7 +429,7 @@ Discord and on https://github.com/PrismMods.
 
 An app that sets up a mod loader, installs the mods you pick and shows when one has an update. It was called UMMInstall
 or ADOFAI Mod Installer before. It runs on macOS 13 or later and on 64-bit x86 Linux; there is no Windows version. It
-works with MelonLoader (recommended) and UnityModManager. Download: https://github.com/sbrothers7/CelestineClient/releases/latest
+works with MelonLoader (recommended) and UnityModManager. Download: https://github.com/PrismMods/CelestineClient/releases/latest
 
 Useful commands of its terminal version, `amm`: `amm status` shows the game, loader and mods, `amm install --ml` installs
 MelonLoader, `amm search <text>` finds a mod, `amm install --mod <mod>` installs one, `amm upgrade` updates all mods,
