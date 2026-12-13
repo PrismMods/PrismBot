@@ -7,7 +7,7 @@ PrismAI answers from `knowledge.md` (its rules, install steps and the Korean glo
 each mod's published docs. Each question gets only the sections that match it (`ai/knowledge.js`). After a docs update,
 run `npm run sync-docs` and commit the result.
 
-## Good to know
+## Notes
 
 - **Unofficial.** PrismBot isn't made by or affiliated with 7th Beat Games.
 - **Major AI use.** AI tools wrote much of this project's code and graphics. People direct, review and test the work.
