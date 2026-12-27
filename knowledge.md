@@ -352,7 +352,7 @@ Topaz shows a popup when there is an update. **Update now** installs it, and it 
 
 ## Open the Topaz menu, menu key
 
-Press Ctrl+T in the game to open the settings. Versions after 1.3.6 use Alt+T (Option+T on a Mac) instead.
+Press Alt+T in the game (Option+T on a Mac) to open the menu. Topaz 1.3.6 and older use Ctrl+T.
 
 ## Difference between Topaz and Quartz, which one to use
 
@@ -374,12 +374,13 @@ https://github.com/PrismMods/Sapphire/releases.
   `UMMMods` in the game folder. If there is no `UMMMods` folder yet, make one.
 - **UnityModManager:** use **Install mod** in the UMM installer, or put the `Sapphire` folder into `Mods`.
 
-Open the level editor. The power button in the top-right corner turns Sapphire on and off, and Ctrl+E opens its settings.
+Open the level editor. The power button in the top-right corner turns Sapphire on and off, and Alt+E (Option+E on a Mac) opens its settings.
 Levels made with Sapphire play in the unmodded game. Sapphire shows a toast when there is an update; click it to install.
 
 ## Open the Sapphire menu, menu key
 
-Press Ctrl+E to open the settings. The **Keybinds** tab there lists and changes the keys.
+Press Alt+E (Option+E on a Mac) to open the settings. Versions before 1.0.0-a12 use Ctrl+E. The **Keybinds** page there
+lists and changes the keys.
 
 # CamDisplay
 
