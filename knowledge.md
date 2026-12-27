@@ -493,7 +493,7 @@ A path is the address of a folder. Copy it, then:
 This also opens folders that are normally hidden, such as `AppData` on Windows and `Library` on a Mac. `~` means your own
 user folder. `%USERPROFILE%` means the same on Windows. Both work as they are, so do not replace them.
 
-## Where are the logs, how to find and send a log file
+## Where are the logs (Player.log, Latest.log), how to find and send a log file
 
 A log is a text file where the game and the mods write what happened. It is made new each time the game starts, so make
 the problem happen, close the game, and get the log before you start the game again.
@@ -627,9 +627,10 @@ UI Scale: 화면 배율
 Window Opacity: 창 투명도
 Accent Color: 강조 색상
 Reorganize: 재배치 / 위치 / reposition / move overlay
+move overlay position: 위치 / 옮기 / 이동
 Key Viewer: 키뷰어 / 키 뷰어 / keyviewer / kv
 Key Limiter: 키 제한 / 키리미터 / keylimiter
-Keyboard Chatter Blocker: 채터링 / 채터 / chattering / double input / 더블 입력
+Keyboard Chatter Blocker: 채터링 / 채터 / chattering / double input / double press / double presses / 더블 입력
 Judgement Restriction: 판정 제한
 Death Limit: 죽음 제한
 Auto Deafen: 자동 헤드셋 음소거 / 음소거 / autodeafen / deafen

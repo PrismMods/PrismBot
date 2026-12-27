@@ -1,50 +1,46 @@
 <!-- https://prismmods.github.io/sapphire/docs/playback/ -->
-# Edit and Play mode
+# Edit and Play Mode
 
-The editor is always in one of two modes. Switch with `Alt+M` or the first chip above the right end of the timeline. The chip shows a pencil in Edit mode and two planets in Play mode.
+Switch modes with `Alt+M`, or with the mode chip above the timeline: a pencil in Edit mode, two planets
+in Play mode.
 
-## Edit mode
+## Edit Mode
 
-Use this for charting. The game's difficulty, no-fail and autoplay icons and the hit error meter are hidden, and so are the overlays and key viewers of Prism mods.
+Edit mode is for charting. The game's difficulty, no-fail and autoplay icons, the hit error meter and Prism mods'
+overlays are hidden. A playtest turns autoplay on; to play yourself, turn off **Autoplay in edit mode**
+(**Features** page).
 
-Autoplay turns on when you start a playtest. To play it yourself, turn off **Autoplay in edit mode** in `Ctrl+E` → **Features**.
+## Play Mode
 
-## Play mode
+Play mode tests the level as a player.
 
-Use this to test the level as a player.
+- No-fail is on; **No-fail in play mode** turns this off.
+- Autoplay stays as you set it; **Autoplay off in play mode** (off by default) switches it off.
+- The timeline and Sapphire's windows are hidden, and tiles cannot be placed or deleted.
+- Leave with the mode chip or `Alt+M`.
 
-- Autoplay is off and no-fail is on. Turn off **No-fail in play mode** if you want to be able to fail.
-- The timeline and all Sapphire windows are hidden, except the pitch bar.
-- You can't place or delete tiles, so a stray key can't change the level.
-- The power button is hidden too. Use the mode chip, `Alt+M` or `Ctrl+E` to leave.
+## Playtest Interface
 
-Autoplay and no-fail are set when you enter the mode and when a playtest starts. You can still change them during a run.
+During a playtest, in either mode, the timeline keeps only its chips and the pitch bar. **Timeline while playing**
+keeps all of it, and **Hide everything while playing** also removes the chips and pitch bar. Both are off by default.
 
-## Hitsounds
+## Hitsounds and Pitch
 
-The chip beside the mode chip turns the editor's hitsounds off and on, including PlaySound events. `Alt+H` does the same. The game's volume setting doesn't change.
+The hitsound chip or `Alt+H` mutes editor hitsounds, PlaySound included. The pitch bar changes playback speed
+without changing the level; **Reset** restores it.
 
-Every hitsound menu has a `▶` button that plays the sound.
+## Autoplay Options
 
-## Pitch
+On the **Features** page, **Enable autoplay pause** (key on the **Keybinds** page, default `Space`),
+**Hide editor UI during autoplay** and **Hide game UI during autoplay** are the game's own settings.
 
-The pitch bar at the bottom left changes the playback speed, and hitsounds follow it. It doesn't change the level. **Reset** goes back to normal.
+## Angle Readout
 
-## Autoplay
+For example, `Angle 90° at 120 BPM (240 eff BPM)`:
 
-**Autoplay pause** in `Ctrl+E` → **Features** lets you pause and resume autoplay during a playtest. The key is `Space` unless you change it in the settings. **Hide editor UI during autoplay** and **Hide game UI during autoplay** are there as well. These are the game's own settings, so a change here also changes them in the game.
-
-## Moving the camera
-
-`W`, `A`, `S` and `D` move the camera while no tile is selected.
-
-## Angle readout
-
-The readout shows the angle and tempo of the selected tile:
-
-`Angle 90° at 120 BPM (240 eff BPM)`
-
-- **120 BPM** is the tempo at that tile, after SetSpeed.
-- **240 eff BPM** is how fast the tile is hit. A 90° tile takes half a beat, so it counts double. **Effective BPM** in **Features** turns this off.
-- `150° to next beat` is the angle that puts the next tile on the beat. The readout says `on beat` when the tile is already there. **Angle to next beat** in the settings turns this off.
-- A note sign shows common lengths, such as ♩ for 180° and ♪ for 90°. It counts in the chart's own tempo, so 90° at double speed shows ♬.
+| Part | Meaning |
+|------|---------|
+| **120 BPM** | Tempo at the tile, after SetSpeed |
+| **240 eff BPM** | How fast the tile is hit; **Effective BPM** turns it off |
+| `150° to next beat`, `on beat` | The angle that lands the next tile on the beat; **Angle to next beat** turns it off |
+| Note sign | The length in the chart's tempo, such as ♩ for 180° |

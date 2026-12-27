@@ -1,49 +1,61 @@
 <!-- https://prismmods.github.io/sapphire/docs/timeline/ -->
-# Event timeline
+# Event Timeline
 
-The timeline is docked at the bottom of the editor. It shows the level's events at their time in the song.
+The timeline at the bottom of the editor shows events at their time in the song. It replaces the game's play and
+rewind buttons; `Space` still starts a playtest.
 
-- Click a marker to select its tile. Click or drag on an empty part to move the playhead.
-- Zoom with the `−` / `+` buttons or the `-` and `=` keys.
-- Drag the top edge to make the lanes taller. The audio track has its own edge to drag.
+1. **EVENTS**: the first of the timeline tabs.
+2. **Select**: selects events.
+3. **NORMAL**: the difficulty.
+4. **NO FAIL**: a playtest continues after a miss.
+5. **AUTO**: autoplay.
 
-The game's round play and rewind buttons are hidden while Sapphire is on. The timeline has a play button, and `Space` still works.
+Click a marker to select its tile. Click or drag an empty part to move the playhead. Zoom with `−` and `+`, the
+`-` and `=` keys, or the wheel while you hold `Ctrl` (`Cmd` on a Mac). Drag the top edge to make the strip taller, or click
+it to fold the strip. A click on a tab opens the strip again.
 
-In quick chart mode the timeline slides off the screen. The tabs and the play controls stay.
+## Timeline Tabs
 
-## Tabs
-
-The tabs at the bottom left, beside the pitch bar, change what the timeline shows.
-
-| Tab | Shows |
+| Tab | Contents |
 |-----|-------|
 | **EVENTS** | All events, one lane per category |
 | **CAM** | Camera keyframes |
 | **DECO** | Decoration events, one lane per tag |
 | **FILTER** | Filter events, one lane per filter, with the filter manager |
 
-## Chips
+The chips at the top right switch Edit or Play mode, hitsounds,
+resolution, difficulty, **NO FAIL** and **AUTO**.
 
-The chips above the right end of the timeline switch settings you change often: Edit or Play mode, hitsounds, difficulty, **NO FAIL** and **AUTO** (autoplay).
+## Lanes
 
-## Camera keyframes
+1. The arrow beside **VFX** is down: the lane is open.
+2. An open lane has one row for each type of event, and a bar for each event.
 
-The **CAM** tab shows MoveCamera events in three lanes: **Position**, **Rotation** and **Zoom**. A bar shows how long each move lasts.
+| Task | Action |
+|----|---------|
+| Change one lane's height | Drag the line under its name |
+| Show one lane alone | Click its name; click again for all |
+| Show each event as a bar as long as it lasts | Click the arrow beside the lane's name |
+| Make all lanes the same height | Press `Alt+L` or the button beside the zoom buttons |
 
-- Click a keyframe to select it. A row of fields for its beats, position, rotation and zoom appears.
-- Drag its diamond to move it to another tile.
-- Right-click an empty part of a lane to add a keyframe there.
-- Right-click a keyframe to choose an ease from a grid of curves. This works in the **DECO** and **FILTER** tabs too.
-- **Custom** in that grid opens an editor where you drag two control points. **Apply** turns the curve into short Linear moves. **Segments** sets how many.
+A bar starts at the tile plus the event's angle offset. Click it to open the event.
 
-### Graph view
+## Camera Keyframes
 
-**Graph** opens a graph of the values over time, with tabs for **Position**, **X**, **Y**, **Rotation** and **Zoom**. Drag a diamond to change its value or its time, and right-click it to choose an ease. **X·Y** keeps X and Y together when you move a keyframe.
+A keyframe is one MoveCamera event. The **CAM** tab has **Position**, **Rotation** and **Zoom** lanes; a bar after
+each diamond shows the duration.
 
-## The song's waveform
+| Task | Action |
+|----|---------|
+| Edit beats, position, rotation or zoom | Click the keyframe |
+| Move it to another tile | Drag its diamond |
+| Add a keyframe | Right-click an empty part of a lane |
+| Choose an ease | Right-click the keyframe (also in **DECO** and **FILTER**) |
 
-The **AUDIO** track at the foot of the timeline shows the song's waveform, lined up with the events and the level offset.
+**Custom**, among the eases, opens a curve with two control points. **Apply** turns it into short Linear moves;
+**Segments** sets how many.
 
-**♪ AUDIO** shows or hides it. If the song isn't loaded yet, clicking it loads the song. The button lights up while the track is shown or loading. **Song waveform** in `Ctrl+E` is the same switch.
+### Graph View
 
-To find the tempo or the offset, open the Audio window.
+**Graph** plots the values over time, with tabs **Position**, **X**, **Y**, **Rotation** and **Zoom**. Drag a
+diamond to change its value or time, and right-click it for an ease. **X·Y** keeps X and Y together.

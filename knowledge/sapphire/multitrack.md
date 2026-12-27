@@ -1,58 +1,70 @@
 <!-- https://prismmods.github.io/sapphire/docs/multitrack/ -->
 # Multitrack
 
-A multitrack is a second track that plays beside the main one, with its own planets and BPM. The level still plays without the mod.
+A multitrack is a second track that plays beside the main one, with its own planets and BPM. A level with
+multitracks plays without the mod.
 
-## Making one
+## Create a Multitrack
 
-Right-click and choose one of these:
+Right-click a tile and choose:
 
-- **Create multitrack here**, on a single tile, starts an empty track at that tile.
-- **Create multitrack from selection** or **from picked tiles** moves those tiles onto a new track. They are hidden on the main track but you still press them there. The first tile and midspins are skipped. Deleting the multitrack shows the tiles again.
+- **Create multitrack here**, for an empty track at that tile.
+- **Create multitrack from selection** or **Create multitrack from picked tiles**, to move those tiles to a new
+  track. They are hidden on the main track but still pressed there. The first tile and midspins are skipped.
+  Deleting the multitrack shows them again.
 
-## The track editor
+## Track Editor
 
-The track editor opens the multitrack as if it were the level, so the game's tools and Sapphire's all work on it. The main track stays visible behind it, dimmed. Playtesting plays the track in sync with the song.
+1. **Advanced**: track style, opacity and fades.
+2. **Back to main**: returns to the level.
+3. **Press its hits on the main track**: the player presses the beats of the multitrack.
+4. **Fingers per tapped hold**: the number of keys that start a tapped hold.
 
-To open it, right-click the tile the track starts from and choose **Edit multitrack**, or click one of the track's tiles or planets.
+The track editor opens a multitrack as if it were the level, so the game's tools and Sapphire's work on it. The
+main track stays dimmed behind it, and a playtest is in time with the song.
 
-**Back to main** returns to the level and writes your changes as one undo step. The chip at the top does the same, and so does `Esc` with nothing selected. While you are in the track editor, undo only affects the track.
+Right-click the tile the track starts from and choose **Edit multitrack**, or click one of the track's tiles or
+planets. **Back to main**, or `Esc` with nothing selected, returns to the level and writes your changes as one
+undo step. The key **Multitrack: edit as track / back** does both once you
+set it.
 
-You can set a key for **Multitrack: edit as track / back** in `Ctrl+E` → **Keybinds** → **Tools**. It has none by default.
+### Quick Edit
 
-### Quick edit
+**Quick edit (tile keys)** changes the track without leaving the level: tile keys add tiles, `Backspace` deletes,
+`←` and `→` move the cursor, `I` adds a Twirl, and `Esc` leaves. A track with a SetSpeed, Pause, Hold or
+PositionTrack can change its BPM and tiles only in the track editor (**Edit as track**).
 
-**Quick edit (tile keys)** in the multitrack window changes the track without leaving the level. Tile keys add tiles after the cursor, `Backspace` deletes, `←` / `→` move, `I` adds a Twirl and `Esc` leaves. **Edit as track** goes back to the track editor.
+## Press Hits on the Main Track
 
-Once the track has a SetSpeed, Pause, Hold or PositionTrack event, its BPM and tiles can only be changed in the track editor.
+**Press its hits on the main track** (on for new tracks) makes the player press the track's beats as well.
+Sapphire splits main tiles with invisible midspins, so no tile moves. It updates the hits when you press Play;
+hits on a midspin, Pause or free-roam tile are skipped and counted. Turn it off for a decorative track.
 
-## Pressing its hits
+For a hit inside a hold:
 
-**Press its hits on the main track** is on for new tracks. The player then has to press the track's beats too. Sapphire splits the main tiles with invisible midspins, so no tile moves in place or time.
+- **Fingers per tapped hold** (1 to 10, default 1) starts each such hold as a chord of that many keys. Releasing
+  one before the hold ends is a death. Without Sapphire, players still press the chord but can release all keys
+  but one around each hit.
+- **Mute hold sounds in tapped holds** (on by default) silences the hold sounds between the first and last hit.
+- A hit off the beat makes Sapphire draw the hold's line as a picture beside the level (`sapphire-hold-….png`).
+  Share it with the level.
 
-Sapphire updates the hits when you press Play. Hits that land on a midspin, Pause or free-roam tile are skipped, and a message shows how many.
+## Multitrack Settings
 
-Turn it off for a track that is only decoration.
-
-## Settings
-
-| Setting | What it does |
+| Setting | Purpose |
 |---------|--------------|
-| **BPM** | The track's tempo. In the track editor, use the song settings instead. |
-| **Start (host beats)** | How many beats after its tile the track starts. |
-| **Position X**, **Position Y** | Moves the whole track. |
-| **Relative to** | **Tile** keeps the track at its place in the level. **Camera** keeps it in place on screen. |
-| **Size**, **Track colour**, **Planet colour** | How the track looks. |
-| **Over the main track** | Draws the track above the main one instead of below. |
-| **Layer (higher on top)** | The order between several multitracks. |
-| **Hidden outside its run** | Shows the track only while it plays. |
-| **Tile animation** | **Like the main track** copies how the main track's tiles appear and disappear. **Custom** gives you your own settings. |
-| **Fake end tile** | Puts a portal on the last tile. |
-| **Hit event tag** | Events with this tag are copied onto every hit of the track. Turn the originals off. |
-| **Hitsound** | Plays on every hit. `▶` lets you listen first. |
+| **BPM** | The track's tempo |
+| **Start (host beats)** | Beats after its tile at which the track starts |
+| **Position X**, **Position Y** | Moves the whole track |
+| **Relative to** | **Tile**: stays in the level. **Camera**: stays on the screen |
+| **Size**, **Track color**, **Planet color** | Appearance |
+| **Over the main track** | Draws above the main track |
+| **Layer (higher on top)** | Order between multitracks |
+| **Hidden outside its run** | Shows the track only while it plays |
+| **Tile animation** | **Like the main track** or **Custom**, with **Start animation** and **End animation** presets |
+| **Fake end tile** | A portal on the last tile |
+| **Hit event tag** | Events with this tag are copied onto every hit; turn the originals off |
+| **Hitsound** | Plays on every hit; `▶` previews it |
 
-**Advanced** adds the track style, the opacity and the fade times. With **Custom** animation it also has the **Start animation** and **End animation** presets, such as **Grow and spin** or **Fall**.
-
-## Limits
-
-RecolorTrack, holds, free roam and cameras that follow the player can't be drawn on a multitrack. A message tells you how many were left out.
+**Advanced** adds the track style, opacity and fade times. RecolorTrack events, holds, free roam and cameras that
+follow the player cannot be drawn on a multitrack.

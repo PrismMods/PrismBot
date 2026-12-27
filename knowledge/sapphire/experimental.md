@@ -1,28 +1,36 @@
 <!-- https://prismmods.github.io/sapphire/docs/experimental/ -->
-# Experimental tools
+# Experimental Tools
 
-These tools are off by default. Turn on **Experimental tools** in `Ctrl+E` → **Features**. They write ordinary game events, and each action is one undo step.
-
-They have no keys by default. Set them in `Ctrl+E` → **Keybinds** → **Experimental**.
-
-Multitrack used to be here. It now works without this setting.
+Turn on **Experimental tools** (**Features** page). These tools write ordinary events, one undo step per action.
+Their keys are unset by default.
 
 ## Patterns
 
-Select two or more tiles, right-click and choose **Patterns…**. The window has four tabs.
+Select two or more tiles, right-click, and choose **Patterns…**. For **Train** and **Ramp**, first capture events:
+select the tile that has them and press **Capture selected tile**. Then select the tiles to write to.
 
-**Train** and **Ramp** repeat events that you capture first: add the events to a tile, select it and press **Capture selected tile**. Then select the tiles to write to.
+| Tab | Purpose |
+|-----|--------------|
+| **Train** | Repeats the captured events **Every (beats)**; **Write train** |
+| **Ramp** | Copies one event with values changing from start to end, **One per tile** or **All on its tile** |
+| **Camera** | Zoom punches or rotation sways at a steady distance |
+| **Retime** | Gives free angles an even rhythm with SetSpeed: **Uniform 1/N** or **Fit run**. Not on holds, pauses or free roam |
 
-- **Train** repeats the captured events. **Every (beats)** sets the distance. It follows the tempo of the chart.
-- **Ramp** copies one captured event and changes its values step by step, from the start value to the end value you set, with an ease. **One per tile** puts one copy on each tile. **All on its tile** puts all copies on the same tile.
-- **Camera** adds zoom punches or rotation sways at a steady distance.
-- **Retime** gives tiles with free angles an even rhythm by adding a SetSpeed to each one. **Uniform 1/N** makes every tile the same part of a beat, and **Fit run** keeps the total length. The tile after the range gets its old speed back. It doesn't work on a range with holds, pauses or free roam.
+**Retime…** in the tile menu opens its tab.
 
-**Retime…** in the same menu opens that tab directly.
+### Step in the Ramp Tab
 
-## Tile menu
+**Step** repeats the events of a group of tiles on the following groups, adding an amount each time.
 
-Right-click a tile:
+1. Choose **Step**, select the first group of tiles, and press **Capture selected tiles**.
+2. Set **Groups** and the amount for each field (`-` to go down).
+3. Press **Write steps**.
 
-- **Hide / show tile** makes that one tile invisible. Hidden tiles have a dotted ring while you edit.
-- **Place track segment** moves the track from this tile on. Click to drop it. It snaps to half tiles. Hold `Alt` for free placement, and press `Esc` to cancel.
+With a PositionTrack, **Keep each group in one piece** keeps turned groups in shape, and **Gap between groups**
+sets their distance in tiles.
+
+## Experimental Tile Menu Actions
+
+- **Hide / show tile** makes a tile invisible; while you edit it has a dotted ring.
+- **Place track segment** moves the track from this tile on. Click to drop (snaps to half tiles; `Alt` for free
+  placement).

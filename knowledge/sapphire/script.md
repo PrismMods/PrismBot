@@ -1,54 +1,52 @@
 <!-- https://prismmods.github.io/sapphire/docs/script/ -->
 # Script
 
-A script adds logic to a level: react to keys, count hits, and run events when a condition is true. It compiles into ordinary events, so the level plays without the mod.
+A script reacts to keys, counts hits and runs events when a condition is true. It compiles into ordinary events,
+so the level plays without the mod. Open it with **Script** in the level settings.
 
-Open the editor with **Script** in the level settings. It marks errors while you type.
-
-- **Compile** writes the events into the level and replaces the ones from last time.
-- **Remove** deletes the compiled events and turns the templates back on.
-- **Help** shows the language reference.
-
-## Example
-
-```
-flag lights                    # off / on
-counter hits 0..3 wrap         # stops at the ends without wrap
-on key Up nohit:               # Up Down Left Right Action1 Action2 Confirm Any · release · nohit
-    toggle lights
-    hits += 1
-    if hits == 3:
-        run flash              # copies every event tagged "flash"
-when lights:                   # runs each time the condition becomes true
-    run grey
-on miss at 40:                 # hit judgements work per tile and can only run
-    run shake
-```
-
-## Language
-
-| Part | Syntax |
-|------|--------|
-| On/off value | `flag name` |
-| Number | `counter name lo..hi`. Add `wrap` to go back to the start at the end. |
-| Named states | `state mode = calm, wild` |
-| Conditions | `== != < > <= >=` with `and`, `or`, `not` |
-| Key press | `on key Up:`. Keys are `Up`, `Down`, `Left`, `Right`, `Action1`, `Action2`, `Confirm` and `Any`. Add `release` to react when the key is let go. |
-| Condition | `when …:` runs each time the condition becomes true |
-| Hit judgement | `on miss at 40:` works on one tile and can only use `run` |
-
-A key press also counts as a hit. Add `nohit` to stop that.
+| Button | Purpose |
+|--------|--------------|
+| **Compile** | Writes the events, replacing those from the last compile |
+| **Remove** | Deletes them and turns the templates back on |
+| **Help** | The language reference |
 
 ## Templates
 
-`run flash` plays the events that have the tag `flash`. Those events are templates: **Compile** puts working copies on the host tile and turns the originals off. The host is tile 0. Write `host N` to use another one.
+A *template* is an event that a script runs: `run flash` plays the events tagged `flash`. **Compile** puts working
+copies on the *host tile* (tile 0, or `host N`) and turns the originals off.
 
-## How it works
+## Example: Flash the Screen on the Third Press
 
-The game can change which events a key runs while the level plays. The compiler uses this as memory: it makes one group of events for each state and key.
+1. Add the events of a flash to a tile, and tag each of them `flash`.
+2. Open **Script** and type:
 
-## Limits
+    ```text
+    counter hits 0..3 wrap
+    on key Up nohit:
+        hits += 1
+        if hits == 3:
+            run flash
+    ```
 
-- Events that change the path or timing, such as SetSpeed, Twirl and Pause, can't be used with `run`. They are skipped.
-- All variables together can have at most **256** combinations.
+3. Press **Compile**.
+   The original flash events turn off.
+4. Press `Space` to playtest from the start.
+   Every third press of `Up` flashes.
+
+## Script Language
+
+| Part | Syntax |
+|------|--------|
+| On/off value | `flag name`; `toggle name` flips it |
+| Number | `counter name lo..hi`; `wrap` goes back to the start |
+| Named states | `state mode = calm, wild` |
+| Comparisons | `== != < > <= >=`, `and`, `or`, `not` |
+| Key press | `on key Up:` with `Up`, `Down`, `Left`, `Right`, `Action1`, `Action2`, `Confirm` or `Any`; `release` reacts to letting go; `nohit` stops it counting as a hit |
+| Condition | `when lights:` runs each time it becomes true |
+| Hit judgement | `on miss at 40:` works on one tile and can only `run` |
+
+## Script Limits
+
+- `run` skips events that change path or timing (SetSpeed, Twirl, Pause and others).
+- All variables together can have at most 256 combinations.
 - Test from the start of the level.

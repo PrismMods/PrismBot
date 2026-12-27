@@ -1,36 +1,39 @@
 <!-- https://quartzz.xyz/docs/features/tweaks/ -->
 # Tweaks
 
-A grab-bag of small gameplay and menu adjustments that don't fit under a bigger feature, plus Special Days for A Dance of Fire and Ice's seasonal events.
+Four small features. **Visual Tweaks** is described under Visuals.
 
-## Where to find it
+## General
 
-These are four separate features, each with its own switch in the Features tab. **Tweaks** (the **General** page), **Special Days**, and **Main Menu** are pages on the **Tweaks** tab; **Visual Tweaks** — the settings that change how planets and tiles look during play — is a page on the **Visuals** tab.
+**Tweaks → General**:
 
-## Tweaks (the General page on the Tweaks tab)
+- **Disable Auto Pause** stops the game from pausing itself during auto-play, for example when the window loses focus.
+- **Block Scroll While Playing** ignores the mouse wheel during a level.
 
-- **Disable Auto Pause** — while auto-play is on, the game normally pauses itself (e.g. when the window loses focus); this blocks those automatic pauses. Pausing manually still works.
-- **Block Scroll While Playing** — ignores mouse-wheel input while a level is playing, so an accidental scroll can't affect the run.
+## Special Days
 
-## Special Days (its own page on the Tweaks tab)
+**Halloween** and **April Fools** control the game's seasonal events. Changes apply at the next scene load.
 
-The game turns on its Halloween look during Halloween week and its April Fools jokes in early April. **Halloween** and **April Fools** each pick how that works:
-
-| Option | What it does |
+| Option | Purpose |
 |--------|--------------|
-| **By date** | The default — the game decides from the calendar, as usual. |
-| **Always on** | The event runs whatever the date, even before you have cleared the first world. |
+| **By date** | The game follows the calendar (default). |
+| **Always on** | The event runs on any date, even before you clear the first world. |
 | **Always off** | The event never runs. |
 
-Changes show after the next scene load.
+## Main Menu
 
-## Main Menu (its own page on the Tweaks tab)
+| Setting | Purpose |
+|---------|--------------|
+| **Disable Menu Music** | Mutes the title and island-select music, including your own track. |
+| **Custom Menu Music** | Loops an MP3 or WAV file instead of the menu theme. **Use Default Music** restores the theme. |
+| **Custom Menu BPM** | Sets the menu rabbit's two speeds to **Slow BPM** and **High BPM** instead of 1x and 2x. Reopen the menu to apply. |
 
-- **Disable Menu Music** mutes the title/island-select theme; **Custom Menu BPM** sets the menu rabbit's two speeds instead of the default 1x/2x (re-open the menu to apply).
+**Note:**
+Quartz plays your music file from its own location. If you move, rename or delete it, pick it again.
 
-## Visual Tweaks (on the Visuals tab)
+## Bug Fixes
 
-- **Remove All Checkpoints** — strips checkpoint icons and behavior from the level; dying always restarts the run. Turning this back off needs a level reload to bring the icons back.
-- **Remove Ball Core Particles** — removes the planets' core and spark particles.
-- **Disable Tile Hit Glow** — suppresses the glow flash a tile gets when a planet lands on it.
-- **Remove Planet Glow** — hides the glow sprite drawn around the planets.
+**Tweaks → Bug Fixes**. Both are on by default.
+
+- **Fix Editor Song Pitch**: without it, the game resets the pitch after an editor playtest with whole numbers, so 120% becomes 100% and 50% becomes 0%.
+- **Fix Windows Image Paths**: loads level images whose paths use `\` on macOS and Linux. It has no effect on Windows.

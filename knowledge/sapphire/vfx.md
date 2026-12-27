@@ -1,32 +1,32 @@
 <!-- https://prismmods.github.io/sapphire/docs/vfx/ -->
-# VFX and filters
+# VFX and Filters
 
-## VFX window
+## VFX Window
 
-The **VFX** tab in the right sidebar has ready-made effects in four groups: **Camera**, **Screen**, **Tiles** and **Tile loops**. Examples are **Zoom kick**, **Impact**, **Rainbow pseudo** and **Exit trail**.
+The **VFX** tab on the right has ready-made effects in four groups: **Camera**, **Screen**, **Tiles** and
+**Tile loops**. **Search effects** finds one by name. Hover over an effect to preview it at the selected tile. Click it,
+then right-click tiles to add it. Values are relative to what the chart already has there.
 
-1. Select a tile and hover an effect to preview it there.
-2. Click the effect.
-3. Right-click tiles to place it on them.
-
-Values are relative to what the chart already has at that tile.
-
-### Changing an effect
-
-A clicked effect lists its events. Click one to change its settings. Your changes are used every time you place that effect. **Reset to stock** brings the original back.
-
-### Brighter track
-
-**Whole chart at 200% opacity** draws every tile brighter than its colour alone. It is a single switch at the top of the window.
+A clicked effect lists its events. Changes to them are kept for later use; **Reset to stock** restores it.
+**Whole chart at 200% opacity** draws every tile brighter.
 
 ## Filters
 
-Click the **FILTER** tab at the bottom left, beside the pitch bar. The **Filter manager** opens on the left and **Filter settings** on the right. Other panels stay hidden until you choose another tab.
+1. **Preview**: shows the filters that are on during play.
+2. **Pictures**: draws each filter on the current view.
+3. **+ New filter event**: adds an event to the tile.
+4. **Search filters by name, look or setting**: finds a filter.
+5. **Favorites**: the filters that you marked with a star.
+6. **Recent**: the filters that you used last.
 
-- The manager lists the filter events on the selected tile, then all of the game's filters. Use **Search filters** or **Category** to find one.
-- If the tile has no filter event, picking a filter adds one. **+ New filter event** adds another, and `×` deletes one.
-- **◉ Preview** shows the filters that play would have on at the selected tile. While it is on, hover a filter in the list to see it alone.
+The **FILTER** timeline tab opens the **Filter manager** on the left and **Filter settings** on the right, until
+you choose another tab. **Filter manager ›** in the event palette does the same.
 
-The timeline shows one lane for each active filter.
-
-**Filter manager ›** in the event palette opens the same view.
+- The top lists the selected tile's filter events. **On** or **Off** beside an event says whether it turns its filter on or
+  off; click it to change that.
+- Below are all the game's filters, by search or category
+  (**Blur**, **Glitch & TV**, **Color** and others), **Favorites** or **Recent**.
+- Click a filter to apply it to the highlighted event, or to every filter event picked in
+  Select Events. On a tile without one, an event is added.
+- **+ New filter event** adds another; `×` deletes one.
+- **◉ Preview** shows the filters play would have on at the selected tile. Hover over a filter to see it alone.

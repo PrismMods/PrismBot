@@ -1,55 +1,67 @@
 <!-- https://prismmods.github.io/sapphire/docs/quick-chart/ -->
-# Quick chart and angle pad
+# Quick Chart and Angle Pad
 
-Quick chart mode gives the most used events one key each. Turn it on with `Shift+K` or the last tool on the toolbar. The timeline slides away while it is on.
+Quick chart mode gives the most used events their own keys and opens the angle pad, which places a run of tiles
+from typed angles. Press `Shift+K`, or click the last tool on the toolbar. The timeline is hidden while the mode
+is on.
 
-The keys work in the editor, and not while you type in a field. You can change them in `Ctrl+E` → **Keybinds**. Hover the toolbar button to see the current ones.
+## Quick Chart Keys
+
+The keys do not work while you type in a field.
 
 | Key | Action |
 |-----|--------|
-| `I` | Add or remove a **Twirl** on the selected tiles. |
-| `O` | **Set speed**: asks for a BPM or a multiplier. |
-| `[` / `]` | **Halve / double** the tile's SetSpeed. On a tile without one, they change the event category. |
-| `Shift+P` | **Pause**: asks for beats. |
-| `Shift+L` | **Tile location**: asks for X and Y, and adds a PositionTrack event. |
-| `Shift+R` | **Move tile**: asks for beats, X and Y, and adds a MoveTrack event for this tile. |
-| `Shift+O` | **Hold**: asks for a duration. If the tile has a Hold, it is replaced. |
-| `Shift+I` | **Hold + extra hits**: see below. |
-| `U` | **Edit** an event on the tile. With several events, pick one with `1`–`9` or a click. `Enter` applies, `Esc` closes, `Tab` moves between fields. |
-| `Shift+G` | Open another **angle pad**. |
+| `I` | Add or remove a **Twirl** on the selected tiles |
+| `O` | **Set speed**: a BPM or a multiplier |
+| `[` / `]` | Halve / double the tile's SetSpeed (without one, change the event category) |
+| `Shift+P` | **Pause**: a number of beats |
+| `Shift+L` | **Tile location**: X and Y (PositionTrack) |
+| `Shift+R` | **Move tile**: beats, X and Y (MoveTrack) |
+| `Shift+O` | **Hold**: a duration; replaces an existing Hold |
+| `Shift+I` | Hold with Extra Hits |
+| `U` | Edit an event on the tile: `Enter` applies, `Esc` closes |
+| `Shift+G` | Open another angle pad |
 
-## Hold with extra hits
+## Hold with Extra Hits
 
-`Shift+I` places a hold that is cut into a chain of Hold tiles, where each extra hit is a new press. **Hold** is the length, **First hit** is where the extra hits start and **Every** is the gap between them. Set **Lane** to 1 to also draw the hits as a multitrack beside the hold.
+`Shift+I` divides a hold into a chain of Hold tiles, one new key press for each extra hit. **Hold** is the total
+length, **First hit** is where the hits begin, and **Every** is the gap between them. **Lane** `1` also draws the
+hits on a multitrack beside the hold.
 
-## Angle pad
+## Angle Pad
 
-The angle pad places a run of tiles from a line of angles. One opens at the bottom centre when you turn the mode on. Type the angles and press `Enter` or **Place** to add the run after the selected tile. With several pads open, `Enter` waits for a digit that picks one.
+1. **?**: opens the help of the pad.
+2. The line of angles.
+3. **Place**: adds the run.
+4. **Add to Shape Library**: saves the run as a shape.
 
-### Syntax
+Type the angles and press `Enter` or **Place** to add the run after the selected tile. With several pads open,
+`Enter` waits for a digit that chooses the pad.
 
-Angles are relative and separated by spaces: `180` goes straight on and `90` is a quarter turn.
+While you type, up to 200 tiles are previewed. The Hz tool preview takes their place while it is
+open.
 
-| You type | You get |
+### Angle Syntax
+
+Angles are relative and separated by spaces: `180` goes straight on, `90` is a quarter turn.
+
+| Input | Result |
 |----------|---------|
 | `180-30`, `360/8`, `2*45` | The result of the calculation |
-| `30t 30t 180` | A Twirl on each tile marked `t` |
+| `30t 180` | A Twirl on the tile marked `t` |
 | `90m 180` | A midspin after the tile marked `m` |
-| `(30t 150 180)*4` | The group four times. Groups can be nested. |
+| `(30t 150 180)*4` | The group four times; groups can be nested |
 
-### Preview
+### Angle Pad Controls
 
-The run is drawn half transparent after the selected tile while you type, up to 200 tiles. While the Hz tool is open, its preview is shown instead.
+- The **repeat count** places the whole line that many times.
+- The **swirl** button flips the Twirl of the first tile, in the first repetition only.
+- **Add to Shape Library** saves the run in **From Angle Pad** in the shape library. Runs
+  with midspins cannot be saved.
+- The bin clears the text, `+` duplicates the pad, `−` folds it, and `×` closes it.
 
-### Buttons
+## Angle Pad as Angle Input
 
-- **Repeat** places the whole line that many times.
-- The **swirl** button flips the Twirl of the first tile, in the first repeat only. Use it when the path already turns the right way. Your text doesn't change.
-- **Add to Shape Library** saves the run in the **From Angle Pad** category of the shape library. Runs with midspins can't be saved.
-- The bin clears the text, `+` duplicates the pad, `−` folds it, `?` opens its help and `×` closes it.
-
-## Angle pad as angle input
-
-The game's own angle field also becomes a one-line angle pad, outside quick chart mode too. It previews the run, and `Enter` places it after the selected tile.
-
-It is on by default. Turn off **Angle pad as angle input** in `Ctrl+E` → **Features** to get the game's field back. **Fixed-size angle input** keeps it the same size when you zoom the level.
+The game's angle field becomes a one-line angle pad, also outside quick chart mode. **Angle pad as angle input**
+(**Features** page, on by default) turns this off. **Fixed-size angle input** keeps the field one size when you
+zoom.

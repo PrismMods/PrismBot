@@ -1,32 +1,33 @@
 <!-- https://prismmods.github.io/sapphire/docs/first-steps/ -->
-# First steps
+# First Steps
 
-Install Sapphire and open the level editor. These three controls are always there:
+## Parts of the Editor
 
-- **Power button**, in the top-right corner. It turns all of Sapphire off and on. Off gives you the game's own editor.
-- **Settings**, on `Ctrl+E`. The tabs are **Features**, **Keybinds**, **Updates** and **Misc**. Rows with a `?` badge explain themselves when you hover them.
-- **`?`**, beside the name of the active tool. It opens the manual inside the editor.
+1. **?**: the manual inside the editor.
+2. **Events**: the event palette, with tabs for decorations and level settings.
+3. **Event settings**: the events on the selected tile.
+4. **EVENTS**: the event timeline and its tabs.
+5. **NO FAIL**: the options for a playtest.
 
-## The toolbar
+The toolbar runs along the top. Hover over a tool to see its name and key. The bottom-right corner
+lists the keys you can use at the moment.
 
-The toolbar is at the top of the screen. Hover a tool to see its name and key, and click it to turn it on.
+The **power button** (top right) turns Sapphire off and on. While it is off, you have the game's own editor. `Alt+E`
+(`Option+E` on a Mac) opens the settings.
 
-## Placing events
+## Example: Chart and Test Four Tiles
 
-The **Events** tab in the left sidebar holds the event palette. Select a tile and press a digit to switch to an event, then press the same digit again to add it. The **Event settings** tab on the right lists the events on the selected tile. See Events.
+1. Open the level editor with a new level, and click the first tile.
+2. Press `Shift+K`.
+   Quick chart mode turns on, and an angle pad opens at the bottom of the screen.
+3. Click in the angle pad, type `90 90 90 90`, and press `Enter`.
+   Four tiles appear, forming a square.
+4. Click the second new tile, and press `I`.
+   A Twirl is added to it.
+5. Press `Shift+K` again.
+   The timeline returns.
+6. Press `Alt+M` to switch to Play mode, then press `Space`.
+   The playtest starts.
+7. Press `Esc`, then `Alt+M` to return to Edit mode.
 
-## Charting from the keyboard
-
-Press `Shift+K` for quick chart mode. Twirls, speed changes, pauses and holds each get one key, and the angle pad places a whole run of tiles from a line of angles.
-
-## Seeing the song
-
-The event timeline along the bottom shows every event at its time in the song, with the waveform below. The **Audio** button beside the song offset in the level settings opens the Audio window, which can suggest a BPM and an offset.
-
-## Key hints
-
-Text in the bottom-right corner lists keys you can use right now. A key leaves the list once you have used it three times in a session. The **Keybinds** tab in `Ctrl+E` has the full list, and so does Keybindings.
-
-## Testing your level
-
-Press `Alt+M`, or click the pencil chip above the right end of the timeline, to switch between charting and playtesting. See Edit and Play mode.
+`Ctrl+Z` undoes a step.

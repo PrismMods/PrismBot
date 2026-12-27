@@ -1,57 +1,28 @@
 <!-- https://prismmods.github.io/sapphire/docs/ -->
 # Sapphire
 
-Sapphire is a mod for the level editor of **A Dance of Fire and Ice**. It adds a toolbar, an event timeline, camera keyframes, charting from the keyboard, audio analysis and second tracks.
+Sapphire is a mod for the level editor of *A Dance of Fire and Ice* (ADOFAI). It adds charting tools, an event
+timeline with camera keyframes, keyboard charting, song analysis and second tracks.
 
 Install Sapphire
-First steps
+First Steps
 
 **Alpha:**
-Sapphire is in alpha. These pages describe version 1.0.0-a11.
+Sapphire is in alpha. These pages describe version 1.0.0-a13.
 
-## Compatibility
-
-One download works on game versions 2.9.8, 3.3.x and 3.4. If a game version lacks something a feature needs, only that feature turns off.
-
-Levels made with Sapphire play in the game without the mod. Level variables are saved as plain numbers, scripts become ordinary events, and multitracks, folders and tempo maps are kept in editor comments.
-
-## Pages
-
-### Charting
-
-| Page | What it covers |
-|------|----------------|
-| Toolbar | Circular paths, free angles, pseudos, zips, magic shapes, track and decoration tools, camera path. |
-| Quick chart and angle pad | One key per common event, and whole runs of tiles typed as angles. |
-| Hz tool | Charting by frequency: pick a pitch and get the angle, BPM and SetSpeed. |
-| Shape library | Built-in shapes and your own, with previews. |
-| Tile menu and picks | Right-click actions, picking separate tiles, hidden midspins, beat drops. |
+| Feature | Purpose |
+|---------|--------------|
+| Toolbar | Circular paths, pseudos, zips, magic shapes, and track and decoration tools. |
+| Quick Chart and Angle Pad | Adds common events with single keys, and runs of tiles as typed angles. |
+| Hz Tool | Charts by pitch: works out the tile angle and speed. |
+| Shape Library | Built-in shapes and your own. |
 | Multitrack | A second track with its own planets and BPM. |
+| Event Timeline | Shows events at their time in the song, with camera keyframes. |
+| Audio Window | Finds the tempo and offset, and checks the chart against the song. |
+| Script | Runs events when a key is pressed or a condition is true. |
 
-### Timeline and audio
+## Levels Without the Mod
 
-| Page | What it covers |
-|------|----------------|
-| Event timeline | Events on a time axis, camera keyframes, the graph editor, the song's waveform. |
-| Audio window | Tempo, offset, metronome, chart helper, tempo map, chart analysis. |
-
-### Level editing
-
-| Page | What it covers |
-|------|----------------|
-| Level settings and sidebars | The level settings panel, sidebar tabs, the colour wheel. |
-| Events | The event palette and event panel, folders, bulk edit, copy and paste, the Inspector window. |
-| VFX and filters | Ready-made effects and the filter manager. |
-| Decorations | The decoration browser, folders, and the decoration inspector. |
-| Level variables | Named values for any number field. |
-| Script | Key and condition logic that compiles into ordinary events. |
-| Number fields | Arithmetic, label dragging, tag suggestions and search. |
-
-### Interface
-
-| Page | What it covers |
-|------|----------------|
-| Skin and panels | Windows, settings, backups, undo and key hints. |
-| Edit and Play mode | The two editor modes, hitsounds, pitch and the angle readout. |
-| Keybindings | Default keys. |
-| Experimental tools | Patterns, retiming and track segments. Off by default. |
+Levels made with Sapphire play without the mod. Level variables are
+saved as plain numbers, scripts as ordinary events, and multitracks, folders, groups and tempo maps in
+editor comments.

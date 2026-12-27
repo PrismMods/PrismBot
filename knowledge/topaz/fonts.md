@@ -1,29 +1,43 @@
 <!-- https://prismmods.github.io/topaz/docs/fonts/ -->
 # Fonts
 
-Topaz can change the font of its own text and of the game's text.
+Topaz can change the font of the overlay, the key viewer and the game's own text. It includes no extra fonts, so add one
+first.
 
-## Adding fonts
+## Add Fonts
 
-Topaz comes without extra fonts. There are three ways to add them:
+The **Font** section of the **Appearance** page adds fonts in three ways:
 
-- Install a pack from **Appearance → Font packs**. All Prism mods can use the packs you install.
-- Put `.ttf` or `.otf` files in `…/Topaz/Fonts/`.
-- Turn on **Appearance → Include system fonts** to list the fonts installed on your computer.
+- **Font packs** lists fonts that you can download. Click **Install** next to a pack; **Remove** deletes it. Other Prism mods
+  can use the same packs.
+- **Fonts folder** is on the **Font packs** page. Click **Open folder**, put your own `.ttf` or `.otf` files in it, then
+  click **Refresh**.
+- **Include system fonts** adds the fonts installed on your computer. It is off by default, and Topaz reloads when you change
+  it.
 
-## Where fonts are used
+## Choose a Font
 
-- **Stats font**: stats, combo, judgements, attempts and the key viewer. Labels, values, combo and key viewer text can each use a different weight.
-- **Panel font**: the settings panel.
-- **Game font**: the game's menus, HUD and level titles. Choose **Game default** to leave them unchanged.
+Each part of Topaz has its own font setting:
 
-## Game text
+| Setting | Location | Affected text |
+|---------|-------------|-----------------|
+| **Stats font** | **Overlay → Stats** | The stats. |
+| **Font** | **Overlay → Timing**, in the settings of **Combo Display** | The combo counter. |
+| **Font** | **Key Viewer** | The key viewer. |
+| **Master font** | **Overlay → Display** | All of the above, while **Apply master font to all overlays** is on. |
+| **Game font** | **Game UI → Layout** | The game's menus, level titles and in-level text. |
 
-With a game font chosen, you can also set:
+When a font has more than one weight, settings such as **Label weight** choose how bold the text is.
 
-- **Game text size**: compared with the game's own size.
-- **Line spacing**: the gap between lines.
+## Game Font
 
-Each part of the game's UI can have its own weight. See Elements.
+**Game default** leaves the game's fonts unchanged. With any other font, these settings appear:
 
-If your font is missing a character, the game's original font is used for it. Topaz does not change other mods' text.
+| Setting | Purpose | Range |
+|---------|--------------|-------|
+| **Title weight** | The weight of the song title. | |
+| **Game text size** | The size of the game's text, relative to its normal size. | 0.4 to 1.5 |
+| **Line spacing** | The space between lines. | 0.8 to 2 |
+| **Level stats size** | The size of the level statistics. | 0.4 to 1.5 |
+
+Characters that your font does not contain keep the game's font. Text of other mods does not change.

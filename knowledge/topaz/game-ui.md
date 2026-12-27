@@ -1,61 +1,86 @@
 <!-- https://prismmods.github.io/topaz/docs/game-ui/ -->
 # Game UI
 
-Topaz can move, resize, rotate and hide the game's own UI. These settings are on the **Game UI** tab.
+The **Game UI** page moves, resizes, rotates and hides the interface that *A Dance of Fire and Ice* draws during a level
+and on the results screen. It has two tabs: **Hide UI** and **Layout**.
 
-## Editing on screen
+## Edit Positions
 
-Press **Edit UI on screen**. The buttons at the top switch between three layers: **Game UI**, **Overlay** and **Results**.
+The **position editor** places elements by dragging them on the screen. Open it with one of these buttons; each opens the
+editor on a different **layer**, a group of elements. You can change the layer in the editor.
 
-- **Drag** a handle to move an element.
-- **Drag a corner**, or **scroll**, to resize it.
-- **Turn the knob** to rotate it.
-- **Right-click** a handle to reset that element.
+| Button | Layer |
+|--------|-------|
+| **Edit Positions** in the hub, or **Edit positions on screen** on **Overlay → Display** | **Overlay**: the Topaz overlay and key viewers |
+| **Edit UI on screen** on **Game UI → Layout** | **Game UI**: the game's interface during a level |
+| **Edit results on screen** on **Game UI → Layout** | **Results**: the results screen |
 
-While the editor is open, hidden elements are shown with sample text so you can place them.
+1. The name of the selected element, below its frame.
+2. **Done**: closes the editor.
+3. The layers.
+4. **Horizontal** and **Vertical**: the position of the element.
+5. **Reset this element**: returns the element to its default place.
 
-**Reset layout to Topaz defaults** and **Reset layout to game defaults** reset everything. A new install starts with Topaz's layout.
+Each element has a frame. Elements that the game shows only at certain moments, such as the death percentage, have a
+dimmed frame, so that you can place them without playing.
 
-## Elements
+| Action | Result |
+|--------|--------|
+| Drag an element | Moves it. Hold `Shift` to move it in one direction only. |
+| Arrow keys | Move the selected element by 1 px. |
+| Scroll over an element, or drag a corner | Resizes it. |
+| Drag the knob | Rotates it. Hold `Shift` for steps of 15°. |
+| Right-click an element | Resets it. |
+| `Ctrl+Z` (on a Mac, `Cmd+Z`) | Undoes the last change. |
 
-Click a card under **Elements** to set an element's position, scale, weight and alignment, or to turn it off. Highlighted cards are shown in the game.
+The **Edit Positions** card shows the selected element as numbers. **Horizontal** and
+**Vertical** are the position of its middle, in percent of the screen from the bottom-left corner: `50` and `50` is the
+center. **Size** is 0.25 to 4, and **Rotation**, for elements that can turn, is 0° to 360°. **Reset this element**
+returns it to its default place, and **Done** closes the editor.
 
-The elements are the death percentage, congratulations, strict clear, results, press to start, countdown, difficulty, modifiers and autoplay text. Judgements, the level name and the error meter also have cards, but you hide those under Hide UI.
+**Game UI → Layout** can also reset every element of the game's interface at once: **Reset layout to Topaz defaults** or
+**Reset layout to game defaults**.
 
-Weights only apply when a game font is set.
+## Game UI Elements
 
-## Results screen
+The **Elements** section of **Game UI → Layout** lists the parts of the game's interface. The switch shows or hides a part,
+and the arrow opens its position, **Scale**, **Rotation** and, for text, **Align** and **Weight**. **Weight** requires a
+game font with more than one weight.
 
-**Custom detailed results** splits the game's block of results into separate fields. Press **Edit results on screen** to place them. Each field has its own label, scale, rotation, spacing, alignment and colours.
+Three entries differ:
 
-This follows the game's own "detailed results" setting. If that is off, the results are not shown.
+- **Judgements** sets the size of the judgement text.
+- **Level Name** is the song title. With a game font chosen, **Use overlay font** gives it the font of the overlay.
+- **Error Meter** moves only while **Override position** is on.
 
-## Song title
+## Results Screen
 
-Open the **Level Name** card to set the song title's position, scale and weight, and whether it uses the overlay font.
+The **Results Screen** section of **Game UI → Layout** places **Congrats**, **Strict Clear** and **Results** in the same way.
+
+**Custom detailed results** replaces the game's single block of results with one field for each value. Each field has its own
+switch, label, position, size, alignment and colors, and **Field spacing** sets the distance between the name of a field and
+its value. The fields appear only while the game's own "detailed results" setting is on.
 
 ## Hide UI
 
-| Option | What it hides |
-|--------|---------------|
-| Hide all UI | Almost all of the game's UI. The other options are not needed while this is on. |
-| Hit error meter | The bar that shows early and late hits. |
-| Autoplay text | The autoplay status text. |
-| Autoplay icon | The autoplay icon and button in the editor. |
-| Autoplay controls | The autoplay controls hint. |
-| No-Fail | The no-fail icon. |
-| Difficulty | The difficulty display and selector. |
-| Song title | The song title. |
-| Beta build text | The alpha or beta build text. |
-| Hide judgements | The judgement popups, all at once or by type. |
+The switch at the top of the **Hide UI** tab turns all of these options on or off at once. **Hide everything** hides the whole
+interface while you play, including the Topaz overlay and key viewer.
 
-## Custom countdown
+| Option | Hidden element | Default |
+|--------|---------------|---------|
+| **Hit error meter** | The bar that shows early and late hits. | off |
+| **Autoplay text** | The autoplay status text. | off |
+| **Autoplay icon** | The autoplay icon and its button in the editor. | off |
+| **No-Fail** | The no-fail icon. | off |
+| **Difficulty** | The difficulty display and selector. | off |
+| **Song title** | The names of the song and the artist. | off |
+| **Beta build text** | The version number that beta builds show in a corner. | on |
+| **Autoplay controls** | The hint with the autoplay controls. | off |
 
-When you restart from a checkpoint, the countdown plays at the level's own tempo. On fast levels that is too quick to follow. **Misc → Slow the countdown** brings it into the range between **Minimum tempo** and **Maximum tempo** (400 to 600 BPM by default). The song keeps its pitch, and your first hit still lands on its beat. It is off by default.
+### Judgements
 
-## Tweaks
+**Hide judgements** hides the judgement text that appears at each hit. It depends on your game version:
 
-These are on the **Misc** tab.
-
-- **Preview volume %**: the volume of song previews in the custom level list.
-- **Hide planet orbit rings**: removes the dotted circle around each planet.
+- **ADOFAI 3.4.0**: a list of choices, from **Nothing** to **All judgements**. This is the game's own setting, and changing it
+  turns on the game's Competitive Mode. **Also hide** hides single judgements that your choice leaves visible.
+- **ADOFAI 3.3**: a switch, with one option for each judgement.

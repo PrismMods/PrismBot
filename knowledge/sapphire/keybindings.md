@@ -1,57 +1,55 @@
 <!-- https://prismmods.github.io/sapphire/docs/keybindings/ -->
 # Keybindings
 
-These are the defaults. Change them in `Ctrl+E` → **Keybinds**: click a key, then press the new one. `Shift` and `Alt` are saved with it. **Reset all keybinds** brings the defaults back.
+These are the default keys. On a Mac, `Alt` is `Option`.
 
-## Editor
+## Change a Key
 
-| Key | When | Action |
+1. Press `Alt+E`, and open the **Keybinds** page.
+2. Click the key field of an action.
+   It waits for a new key.
+3. Press the key, with `Shift` or `Alt` if you want.
+
+**Reset all keybinds** restores the defaults. **Sapphire settings** changes the shortcut that opens the settings:
+press a key together with `Ctrl`, `Alt` or `Cmd`, or one of `F1` to `F15`.
+
+**Warning:**
+The game places tiles with `a b c d e h j m n q s t v w x y z`, with and without `Shift`. A key bound to
+one of these no longer places a tile.
+
+## Editor Keys
+
+| Key | Context | Action |
 |-----|------|--------|
-| `Ctrl+E` | anywhere | Open or close the settings. On macOS this is Control, not Command. |
-| `W` `A` `S` `D` | no tile selected | Pan the camera |
-| `1`–`9` | tile selected | Switch to that event in the palette. Press again to add it. |
+| `Alt+E` | anywhere | Open or close the settings |
+| `W` `A` `S` `D` | no tile selected | Move the camera |
+| `1`–`9` | tile selected | Switch to that event in the palette; press again to add it |
 | `Enter` | tile selected | Add the current event |
-| `[` / `]` | editor | Previous / next event category. With `Shift`: first / last. |
+| `/` | editor | Find an event |
+| `[` / `]` | tile selected | Previous / next event category (`Shift`: first / last) |
 | `Alt+Backspace` | tile selected | Delete every event on the selected tiles |
-| `,` | editor | Switch back to the tool you used before |
+| `G` | editor | Select Events |
+| `Ctrl+G` (`Cmd+G`) | Select events | Group the picked events |
+| `,` | editor | Previous tool |
 | `.` / `Shift+.` | editor | Use the saved tool / save the current tool |
-| `Alt+M` | editor | Switch between Edit and Play mode |
+| `Alt+M` | editor | Edit / Play mode |
 | `Alt+H` | editor | Hitsounds on or off |
 | `-` / `=` | editor | Zoom the timeline |
+| `Alt+L` | timeline open | Reset lane heights |
+| `Ctrl+=` / `Ctrl+-` / `Ctrl+0` (`Cmd` on a Mac) | editor | Make Sapphire's panels larger / smaller / 100% |
 | `Shift+K` | editor | Quick chart mode |
-| `Shift+F` | editor | Hz tool |
-| `Shift+U` | editor | Chart helper |
-| `Esc` | window open | Close the focused Sapphire window |
+| `Shift+F` | editor | Hz Tool |
+| `Shift+U` | editor | Chart Helper |
+| `Esc` | window open | Close one Sapphire window or menu at a time |
 
-## Quick chart
+The keys of quick chart mode are listed on its page. The
+experimental tools and **Multitrack: edit as track / back** have no key by default.
 
-| Key | Action |
-|-----|--------|
-| `I` | Twirl |
-| `O` | Set speed |
-| `[` / `]` | Halve / double the tile's speed |
-| `Shift+P` | Pause |
-| `Shift+L` | Tile location |
-| `Shift+R` | Move tile |
-| `Shift+O` | Hold |
-| `Shift+I` | Hold with extra hits |
-| `U` | Edit the tile's event |
-| `Shift+G` | New angle pad |
+## Toolbar Digit Keys
 
-Quick chart and angle pad explains each one.
+With **Toolbar shortcuts** on (**Keybinds** page, off by default), `1`–`9` and `0` choose toolbar tools while no
+tile is selected.
 
-## Toolbar digits
+## Prism Window Keys
 
-The digits can also pick toolbar tools while no tile is selected. This is off by default, so a stray key can't change your tool. To use it, turn off **Remove toolbar shortcuts** in `Ctrl+E`.
-
-## Prism windows
-
-| Key | Action |
-|-----|--------|
-| `Alt+P` | Settings of every installed Prism mod |
-| `Alt+D` | Debug window |
-
-**Choosing your own keys:**
-The game uses 17 letters to place tiles, with **and** without `Shift`: `a b c d e h j m n q s t v w x y z`. If you bind one of them, that key no longer places a tile.
-
-The keys for the experimental tools and for **Multitrack: edit as track / back** have no default. Set them on the same tab.
+`Alt+P` opens the settings of every installed Prism mod, and `Alt+D` opens the debug window.

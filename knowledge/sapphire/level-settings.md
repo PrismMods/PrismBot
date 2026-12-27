@@ -1,28 +1,24 @@
 <!-- https://prismmods.github.io/sapphire/docs/level-settings/ -->
-# Level settings and sidebars
+# Level Settings and Sidebars
 
-## Level settings
+## Level Settings
 
-Level settings are a tab in the left sidebar. The groups are the game's own: song, level, track, background, camera, misc and decorations. The list at the side also opens Decorations, Variables and Script.
+Level settings are a tab in the left sidebar. Its side list also opens Decorations,
+Variables and Script. The Audio window button is beside the song offset.
+A chip for **Artist permission** appears when the level has an artist; click it for the conditions.
 
-The **Audio** button beside the song offset opens the Audio window.
+## Sidebar Tabs and Windows
 
-If the level has an artist, a coloured chip at the top of the level group shows the **Artist permission** status. Click it to read the full conditions.
+The left sidebar starts with **Events**, **Decorations** and **Level settings**, the right one with
+**Event settings** and **VFX**. Click the open tab to fold a sidebar, and a tab name to open it.
 
-## Sidebars
+| Task | Action |
+|----|---------|
+| Add a window as a tab | Drag its title onto the folded strip |
+| Float a tab | Drag it off the strip |
+| Show two windows at once | Drop a window on the body of an open sidebar |
+| Resize docked windows | Drag the line between them |
 
-Both sidebars hold tabs. The left one starts with **Events**, **Decorations** and **Level settings**. The right one starts with **Event settings** and **VFX**.
+## Color Wheel
 
-Click the open tab to fold the sidebar to a narrow strip with the tab names. Click a name to open it again.
-
-- **Add a window as a tab**: drag it by its title onto the strip. The strip lights up when you are over it. This works for most windows, including the Audio window, the shape library, the Inspector window and the tool windows.
-- **Take a tab out**: drag it off the strip. It becomes a floating window.
-- **Show two windows at once**: drop a window on the body of an open sidebar to split it.
-
-Drag the line between docked windows to resize them.
-
-## Colour wheel
-
-Every colour in Sapphire has a swatch beside its hex field. Click the swatch to open the colour wheel. It has RGB and HSV fields, a hex field, and an opacity slider when the colour can be transparent.
-
-The colour is saved when you let go of the mouse, so one drag is one undo step.
+Click the swatch beside a hex field for RGB, HSV, hex and opacity controls. One drag is one undo step.

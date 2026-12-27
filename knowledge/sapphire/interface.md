@@ -1,40 +1,60 @@
 <!-- https://prismmods.github.io/sapphire/docs/interface/ -->
-# Skin and panels
+# Skin and Panels
 
-Sapphire gives the editor a dark look with a blue accent. You can change the accent colour in `Ctrl+E`. The power button in the top-right corner brings the game's own look back.
+Sapphire gives the editor a dark look. The power button at the top right brings back the game's own.
 
-## Windows
+## Settings Menu
 
-Drag a window by its title to move it, and by its edge to resize it. Most windows can also go into a sidebar.
+Press `Alt+E` (`Option+E` on a Mac). The pages are **Features**, **Keybinds**, **Appearance**, **Updates** and
+**Misc**. Hover over a `?` badge for an explanation. The menu's search also finds Prism settings. You can
+change the shortcut. The `?` button in the top bar opens the manual.
 
-Windows keep their place until you close the game. To keep them after a restart too, turn on **Keep panel layout after restart** in `Ctrl+E` → **Misc**.
+## Appearance Settings
 
-Windows fade in and out. **Animation duration (s)** in **Misc** sets the time (0.11 by default, up to 0.6), and **Panel animations** turns the effect off.
+| Setting | Purpose | Range or default |
+|---------|--------------|------------------|
+| **Language** | Menu language | Follows the game; English, 한국어 |
+| **UI scale** | Size of the settings menu; press **Apply** | 50 to 200% |
+| **Overlay scale** | Size of panels, toolbar and timeline | 50 to 200% |
+| **Accent color** | Highlight color | Blue |
+| **Panel animations** | Fades and slides | |
+| **Animation duration** | Their length | 0 to 0.6 s; 0.11 s |
 
-## File menu and backups
+## Misc Settings
 
-The file button opens a menu with the game's file actions and Sapphire's backups:
+| Setting | Purpose | Default |
+|---------|--------------|---------|
+| **Invert scroll direction** | Flips the wheel in Sapphire's panels | Off |
+| **Render resolution** | Draws the level at 2160p to 540p so heavy levels run lighter; also a timeline chip | **Auto** (screen size) |
+| **Idle editor frame rate** | **Off**, 60, 30 or 15 fps after a second without input | 60 fps |
+| **Parallel decoration loading** | Opens decoration-heavy levels faster | On |
+| **Exclude tile selection from undo history** | `Ctrl+Z` goes to the last edit, and selecting keeps redo | On |
+| **Keep panel layout after restart** | Restores window positions | Off |
 
-- **Back up .adofai only** copies the level file.
-- **Back up all files** copies the whole level folder. Save the level at least once first.
-- **Backup location…** chooses where copies go. The default is `Backups` in Sapphire's mod folder.
+## Move and Dock Windows
 
-Backups include changes you haven't saved yet, and have the date and time in their name.
+Drag a window by its title to move it and by its edge to resize it. Most windows also go into a
+sidebar.
 
-## Undo
+## File Menu and Backups
 
-The game adds an undo step each time you select a tile. Sapphire leaves those out, so `Ctrl+Z` goes straight to your last edit, and selecting a tile doesn't clear redo. To get the game's behaviour back, turn off **Exclude tile selection from undo history** in `Ctrl+E` → **Misc**.
+The file button holds the game's file actions and backups, which include unsaved changes:
 
-## Key hints
+| Action | Purpose |
+|--------|--------------|
+| **Back up .adofai only** | Copies the level file |
+| **Back up all files** | Copies the level folder; save the level once first |
+| **Backup location…** | Changes where copies go |
 
-Text in the bottom-right corner lists the keys you can use right now. Keys that belong to a button show when you hover the button.
+Copies are dated, and by default go to `Backups` in the Sapphire folder.
 
-A key leaves the list once you have used it three times in a session. **Show learned key hints again** in `Ctrl+E` → **Keybinds** brings them back. The **Key hints** switch in the settings turns the list off.
+## Key Hints
 
-## Prism windows
+The bottom-right corner lists the usable keys. A key leaves the list after three uses in a session;
+**Show learned key hints again** (**Keybinds** page) restores them. **Key hints** (**Features** page) turns the
+list off.
 
-Sapphire shares two windows with the other Prism mods. `Alt+P` opens the settings of every installed Prism mod in one place, and `Alt+D` opens the debug window. `Esc` closes them.
+## Loading Screen
 
-## Language
-
-Sapphire is in English and Korean, and follows the game's language by default. You can choose one in `Ctrl+E`.
+On macOS, a Prism logo and a bar show while a level loads. Turn each off in Prism settings (`Option+P`) under
+**Screen → Loading screen**.

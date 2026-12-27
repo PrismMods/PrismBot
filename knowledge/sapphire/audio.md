@@ -1,78 +1,83 @@
 <!-- https://prismmods.github.io/sapphire/docs/audio/ -->
-# Audio window
+# Audio Window
 
-Open the window with the **Audio** button beside the song offset in the level settings. Press **Analyse** to read the song. A percentage shows the progress, and you can keep working meanwhile. Until then the window only has that button.
+The Audio window finds the song's tempo and offset, checks them with a metronome, helps you place tiles on sounds
+and stores tempo changes. Open it with **Audio** beside the song offset in the level settings, then press
+**Analyse**. **Advanced +** has settings for songs that give poor results.
 
-**Re-analyse** runs it again. **Advanced +** has settings for songs that give a poor result.
+## Set the BPM and Offset
+
+1. **Re-analyse**: analyses the song again. Before the first analysis, the button is **Analyse**.
+2. **Click**: turns on the metronome.
+3. **Suggest offset**: corrects the offset.
+4. **Use**: writes the tempo as the BPM of the level.
+5. **Seed**: writes the BPM and the offset.
+6. **Chart**: opens the chart analysis.
+7. **Helper**: opens the chart helper.
+8. **Tempo**: opens the tempo map.
+
+To set the BPM and offset of a level:
+
+1. Choose the level's song, and press **Audio**.
+2. Press **Analyse**.
+   The waveform and tempo appear.
+3. Press **Seed**.
+   The level's BPM and offset change.
+4. Press **Click**.
+   A metronome plays with the song.
+5. If the clicks are early or late, press **Suggest offset** and listen again.
+
+**Use** writes only the BPM. The buttons beside it (`÷4`, `÷2`, `×2`, `×4`, `÷1.5`, `×1.5`) write a multiple, for
+a song read at half or double speed. They do not work while the tempo is **unsure**. On a level without an offset,
+**Suggest offset** writes the time of the first sound.
 
 ## Waveform
 
-Drag on the waveform to move the playhead, and press ▶ to play from there. This has its own playback and doesn't affect the editor's.
+Drag on the waveform to move the playhead, and press ▶ to play. Vertical lines are the level's beat grid: if they
+sit on the beats, the offset is right. The top strip marks every **onset** (the start of a sound). The line below
+is the tempo over time, dim where unclear.
 
-- The lines are the level's **beat grid**, from its BPM and offset. Bar lines are brighter. If the lines sit on the beats of the song, the offset is right.
-- The strip along the top marks every **onset**, the start of a sound. Taller marks are stronger.
-- Scroll to zoom. Hold `Shift` and scroll, or drag with the right or middle button, to pan. **Fit** shows the whole song.
-- **Music** and **Click** set the two volumes.
+Scroll to zoom; `Shift`-scroll or right-drag to pan; **Fit** shows the whole song. **Music** and **Click** set the
+volumes.
 
-## Tempo
+## Chart Helper
 
-The line below the waveform is the song's tempo over time. It is dim where the tempo is unclear or changing.
+Press **Helper**, or `Shift+U`. It compares the chart with the onsets from the selected tile.
 
-The readout shows one tempo for the song, and how sure the analysis is: **confident**, **steady** or **unsure**. It also shows the level's pitch. Nothing changes in the level until you press a button:
+| Part | Purpose |
+|------|--------------|
+| **Next tile** | The angle that reaches the next onset; **Place** adds the tile |
+| **Onsets after this tile** | The next sounds; click one to aim at it |
+| **Mischart check** | **Check chart** finds tiles off their onsets by more than **Tolerance (ms)** (default 5) |
 
-- **Use** writes the tempo as the level's BPM. The buttons beside it (`÷4`, `÷2`, `×2`, `×4`, `÷1.5`, `×1.5`) write a multiple, since a song can be read at half or double speed. They don't work while the tempo is unsure.
-- **Seed** writes both BPM and offset. Use it for a new level.
+Several tiles off together point to a wrong BPM or offset; one tile, to its angle. The helper gives no angle
+after a midspin or with three or more planets.
 
-## Metronome
+## Tempo Map
 
-**Click** plays a metronome on the level's BPM and offset. If the clicks match the music, both are right. The first beat of each bar is accented. The clicks follow changes in the song's tempo.
+A tempo map is a list of tempo points saved in the level, for songs that change speed. Press **Tempo**.
 
-## Suggest offset
+| Task | Action |
+|----|---------|
+| Build it from the song | **From audio** |
+| Build it from the chart | **From chart** |
+| Add a point | **+ Add point**, or click the tempo line |
+| Move a point | Drag it (`Shift`: BPM only; `Alt`: time only) |
+| Delete or shape a point | Right-click it: **Jump**, **Linear**, **Ease in**, **Ease out** |
+| Retime tiles to the map | **Apply to selection** or **Apply to whole chart**; beats stay the same |
+| Add a *rit.* or *accel.* | Select tiles, set **From → To BPM** and a shape, press **Add ramp** |
 
-On a level without an offset, **Suggest offset** writes the time of the first sound in the song.
+**then back to old tempo** returns to the earlier tempo after a ramp. The metronome, chart analysis and
+angle readout follow the map. **Tempo map** (**Features** page) turns it off.
 
-On a level that has one, it corrects it. It compares the nearest onset with a beat grid measured from the sounds around the current offset.
+## Chart Analysis
 
-## Chart helper
-
-Press **Helper** or `Shift+U`. The chart helper compares the chart with the song's onsets, starting from the selected tile.
-
-- **Next tile** shows the angle that puts the next tile on the next onset, both exact and snapped to a common beat. **Place** adds the tile.
-- **Onsets after this tile** lists the next sounds with their distance, angle and note. Click one to aim at it instead.
-- **Mischart check** finds tiles that are off their onsets. Set **Tolerance (ms)** (5 by default) and press **Check chart**. A run of tiles that is off points to the BPM or offset. A single tile points to its angle. Click a result to go to the tile. The check doesn't change the level.
-
-The helper can't give an angle right after a midspin or with three or more planets.
-
-## Tempo map
-
-A tempo map stores the song's tempo as a list of points, saved in the level. Use it for songs that change speed. Press **Tempo** to open its window.
-
-### Building it
-
-- **From audio** uses the tempo line. Analyse the song first.
-- **From chart** uses the tempo changes already in the chart.
-- **+ Add point** adds points by hand. You can also click the tempo line in the Audio window.
-
-Drag a point on the line to move it. Hold `Shift` to change only the BPM, or `Alt` to change only the time. Right-click a point to delete it or change its shape: **Jump**, **Linear**, **Ease in** or **Ease out**.
-
-### Applying it
-
-**Apply to selection** or **Apply to whole chart** changes the speed of the tiles to fit the map. Each tile keeps its length in beats, so the rhythm stays the same. It is one undo step.
-
-### Gradual changes
-
-To make a rit or an accel, select the tiles, set **From → To BPM** and a shape, then press **Add ramp**. The chart after it stays at the new tempo. Turn on **then back to old tempo** to return to the earlier one.
-
-With a map in the level, the metronome, the chart analysis and the angle readout follow it. **Tempo map** in `Ctrl+E` → **Features** turns the feature off.
-
-## Chart analysis
-
-**Chart** lists every speed change in the level and sorts it into one of three kinds.
+**Chart** lists every speed change and compares it with the song's tempo.
 
 | Kind | Meaning |
 |------|---------|
-| **subdivision** | The speed changes by a power of two, such as ×2. The tempo is the same. |
-| **magic shape** | The speed makes up for an unusual angle. The tempo is the same. |
-| **tempo change** | The tempo really changes. A gradual change is one row, such as `rit 200 → 160 · 12 tiles`. |
+| **subdivision** | A power of two, such as ×2; the tempo is the same |
+| **magic shape** | Makes up for an unusual angle; the tempo is the same |
+| **tempo change** | The tempo changes |
 
-Each row is compared with the tempo of the song. **Showing: to check** leaves only the rows where the two disagree.
+**Showing: to check** lists only disagreements.
