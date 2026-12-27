@@ -334,27 +334,32 @@ the one in Discord. On macOS and Linux only **Bot** mode is there: it needs your
 
 ## Install Topaz
 
-Topaz is the lite version of Quartz. One download works on ADOFAI 2.9.8, 3.3 and 3.4. It was called Bismuth before.
-It is a UnityModManager mod and also runs under MelonLoader with the UMMBridge plugin. Download `Topaz.zip` from
-https://github.com/PrismMods/Topaz/releases/latest
+Topaz is the lite version of Quartz. It works on ADOFAI 3.3 and later. On ADOFAI 2.9.8, use Topaz 1.3.6
+(https://github.com/PrismMods/Topaz/releases/tag/v1.3.6), which opens its menu with Ctrl+T. It was called Bismuth before.
+The mod loader decides the file: `Topaz.zip` for UnityModManager and Celestine, `ML-Topaz.zip` for MelonLoader. Install
+only one of the two. Download it from https://github.com/PrismMods/Topaz/releases/latest
 
 - **NeoUMM (the easiest on Windows):** open **Explore**, search for Topaz, and press **Install**.
-- **MelonLoader:** the UMMBridge plugin must be there first. On macOS and Linux, Celestine Client installs it together with
-  MelonLoader. On Windows, follow "Install UMMBridge on Windows". Then put the `Topaz` folder from the zip into
-  `UMMMods` in the game folder. If there is no `UMMMods` folder yet, make one.
-- **UnityModManager:** put the `Topaz` folder into `Mods` in the game folder, then turn **Topaz** on in the UMM window
-  (Ctrl+F10).
+- **Celestine Client (macOS, Linux):** install it from **Browse Mods**.
+- **MelonLoader:** start the game once with MelonLoader, then close it. Open `ML-Topaz.zip`, then the `Mods` folder inside
+  it. Drag `Topaz.dll` and `TopazFiles` into `Mods` in the game folder. Move those two items, not the `Mods` folder: on a
+  Mac that would replace your own `Mods` folder and delete every mod in it. UMMBridge is not needed. If Topaz was
+  installed for UnityModManager before, the first start copies its settings and turns that copy off.
+- **UnityModManager:** put the `Topaz` folder from `Topaz.zip` into `Mods` in the game folder, then turn **Topaz** on in
+  the UMM window (Ctrl+F10).
+
+Topaz keeps its settings in `Mods/Topaz`, or in `UserData/Topaz` under MelonLoader.
 
 To add it on a Mac without replacing other files, drag the `Topaz` folder itself, not the folder around it. The zip has no fonts: get one under **Appearance > Font packs**.
 
-Topaz shows a popup when there is an update. **Update now** installs it, and it loads after a restart.
-**Misc > Updates > Build channel** picks stable, beta or alpha versions.
+When there is an update, a message titled **Update available** appears in the top-right corner. Click it to install the
+update; it loads after a restart. **Build channel** on the **Updates** page picks stable, beta or alpha versions.
 
 ## Open the Topaz menu, menu key
 
 Press Alt+T in the game (Option+T on a Mac) to open the menu. Topaz 1.3.6 and older use Ctrl+T.
 
-## Difference between Topaz and Quartz, which one to use
+# Topaz or Quartz: the difference, which one to use, both together
 
 Quartz has everything: overlays, TUF browser, editor tools, tweaks and more. Topaz has only the basics: stats overlay, key
 viewer, key limiter, chatter blocker, fonts and the game UI editor. Pick one; they overlap.
@@ -363,16 +368,23 @@ viewer, key limiter, chatter blocker, fonts and the game UI editor. Pick one; th
 
 ## Install Sapphire
 
-Sapphire adds tools to the level editor. One download works on ADOFAI 2.9.8, 3.3 and 3.4. It is in alpha, so every
-build is a pre-release. Download the newest `Sapphire-<version>.zip` from the top of
+Sapphire adds tools to the level editor. It works on ADOFAI 3.3 and later. On ADOFAI 2.9.8, use Sapphire 1.0.0-a11
+(https://github.com/PrismMods/Sapphire/releases/tag/v1.0.0-a11), whose settings open with Ctrl+E. It is in alpha, so every
+build is a pre-release. The mod loader decides the file: `Sapphire-<version>.zip` for UnityModManager and Celestine,
+`ML-Sapphire-<version>.zip` for MelonLoader. Install only one of the two. Take the file from the newest release at the top of
 https://github.com/PrismMods/Sapphire/releases.
 
 - **NeoUMM (the easiest on Windows):** open **Explore**, search for Sapphire, and press **Install**.
 - **Celestine Client (macOS, Linux):** install it from **Browse Mods**.
-- **MelonLoader:** the UMMBridge plugin must be there first. On macOS and Linux, Celestine Client installs it together with
-  MelonLoader. On Windows, follow "Install UMMBridge on Windows". Then put the `Sapphire` folder from the zip into
-  `UMMMods` in the game folder. If there is no `UMMMods` folder yet, make one.
-- **UnityModManager:** use **Install mod** in the UMM installer, or put the `Sapphire` folder into `Mods`.
+- **MelonLoader:** start the game once with MelonLoader, then close it. Open `ML-Sapphire-<version>.zip`, then the `Mods`
+  folder inside it. Drag `Sapphire.dll` and `SapphireFiles` into `Mods` in the game folder. Move those two items, not the
+  `Mods` folder: on a Mac that would replace your own `Mods` folder and delete every mod in it. UMMBridge is not needed.
+  If Sapphire was installed for UnityModManager before, the first start copies its settings and turns off the copy in
+  `UMMMods`.
+- **UnityModManager:** use **Install mod** in the UMM installer, or put the `Sapphire` folder from
+  `Sapphire-<version>.zip` into `Mods`.
+
+Sapphire keeps its settings, backups and log in `Mods/Sapphire`, or in `UserData/Sapphire` under MelonLoader.
 
 Open the level editor. The power button in the top-right corner turns Sapphire on and off, and Alt+E (Option+E on a Mac) opens its settings.
 Levels made with Sapphire play in the unmodded game. Sapphire shows a toast when there is an update; click it to install.
@@ -442,19 +454,19 @@ MelonLoader, `amm search <text>` finds a mod, `amm install --mod <mod>` installs
 
 A mod loader starts the mods with the game. Use one, never two. NeoUMM is the newest: it replaces
 the other loaders and runs UMM and MelonLoader mods by itself. MelonLoader is the other choice for ADOFAI 3.x.
-UnityModManager (UMM) is the older one. UMMBridge is a MelonLoader plugin that loads UMM mods, such as Topaz and Sapphire, from the
-`UMMMods` folder. It replaces the older UMMCompat: delete `Plugins/UMMCompat.dll` if you have it, because both together
-crash the game.
+UnityModManager (UMM) is the older one. UMMBridge is a MelonLoader plugin that loads UMM mods from the `UMMMods` folder.
+It replaces the older UMMCompat: delete `Plugins/UMMCompat.dll` if you have it, because both together crash the game.
 
-| Loader | MelonLoader mods (Quartz.zip) | UMM mods (Topaz, Sapphire, QuartzUmm.zip) |
+| Loader | MelonLoader mods (Quartz.zip, ML-Topaz.zip, ML-Sapphire-<version>.zip) | UMM mods (QuartzUmm.zip, Topaz.zip, Sapphire-<version>.zip) |
 |---|---|---|
 | NeoUMM | `Mods`, each in its own folder | `Mods`, each in its own folder |
 | MelonLoader | `Mods` | `UMMMods`, with UMMBridge |
 | UnityModManager | do not work | `Mods` |
 
-## Install UMMBridge on Windows, to use Topaz or Sapphire with MelonLoader
+## Install UMMBridge on Windows
 
-NeoUMM needs no UMMBridge. This is only for people who stay on MelonLoader.
+UMMBridge loads mods made for UnityModManager under MelonLoader. NeoUMM needs no UMMBridge, and neither does a mod that
+has its own MelonLoader file.
 
 1. Install MelonLoader first and close the game. If the `Plugins` folder in the game folder has `UMMCompat.dll`, delete
    that file: UMMBridge replaces it, and the two together crash the game.

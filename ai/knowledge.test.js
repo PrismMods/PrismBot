@@ -40,7 +40,7 @@ const QUESTIONS = [
     ["i installed it but nothing happens", "does not show up"],
     ["quartz doesn't work", "does not show up"],
     ["why cant i see quartz", "does not show up"],
-    ["can i use topaz and quartz together", "Topaz install", 2],
+    ["can i use topaz and quartz together", "Topaz or Quartz"],
     ["where do i put quartz.zip on windows", "Install Quartz.zip by hand on a Windows PC"],
     ["game wont start after installing melonloader", "mods broke, or the game crashes", 2],
     ["game crashes after update", "The game updated and mods broke"],
@@ -54,7 +54,7 @@ const QUESTIONS = [
     ["how to remove effects from a level", "Effect Remover"],
     ["키뷰어 위치 어떻게 바꿔요", "Reorganize", 2],
     ["how do i install topaz with melonloader", "Topaz install", 2],
-    ["difference between quartz and topaz", "Topaz install"],
+    ["difference between quartz and topaz", "Topaz or Quartz"],
     ["topaz fonts", "Topaz > Fonts"],
     ["topaz menu key", "Topaz > Menu and Profiles"],
     ["how to open sapphire settings", "Sapphire > Skin and Panels > Settings Menu", 2],
@@ -78,7 +78,7 @@ const QUESTIONS = [
     ["how to open terminal on mac", "Open Terminal"],
     ["there is no version.dll only version", "A file has no .dll", 2],
     ["what is a mod loader", "What the words mean", 2],
-    ["install topaz on windows melonloader", "Install UMMBridge on Windows", 3],
+    ["install topaz on windows melonloader", "Topaz install", 2],
 ];
 
 for (const [question, expected, within = 1, previous = ""] of QUESTIONS) {
