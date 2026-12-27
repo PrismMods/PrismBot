@@ -399,7 +399,8 @@ lists and changes the keys.
 ## What is CamDisplay and how to install it
 
 CamDisplay shows your hand cam inside the game, so a normal screen recording already has the cam in it, without OBS. It
-does not record. v0.1.0 is its first pre-release: tested on macOS, not yet on Windows or ADOFAI 2.9.
+does not record. It is a pre-release: it needs ADOFAI 3.3 or later and is tested on 3.4.0 on macOS. Linux is untested, and
+Windows is not confirmed to work.
 Download it from https://github.com/PrismMods/CamDisplay/releases
 
 - **MelonLoader:** unpack `CamDisplay.zip` into the game folder. On a Mac, do not press Replace in Finder; merge with
